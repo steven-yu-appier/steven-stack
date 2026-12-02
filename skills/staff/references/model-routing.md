@@ -1,5 +1,7 @@
 # Model routing
 
+If the host cannot run any configured route for a role, use the current chat's default model and continue the task. Omit unsupported model and effort overrides and report the fallback.
+
 Read this file before choosing a delegated worker's model or reasoning effort.
 Skills name workflow roles and link here instead of copying model IDs, effort
 levels or model pools. Resolve the route here, then apply
@@ -38,10 +40,10 @@ Codex uses `-m <model> -c model_reasoning_effort="<effort>"`; Claude uses
 | interrogate Reviewer A | `gpt-6.1-sol-high` |
 | interrogate Reviewer B | `claude-opus-5.5-high` |
 | arena default runners and cross-judge pool | `claude-opus-5.5-med`, `gpt-6.1-sol-high`, `claude-opus-5.5-high` |
-| AC self-verification and report work | `gpt-6-luna-high` only |
+| AC self-verification and report work | `gpt-6-luna-high` |
 
 AC self-verification's route covers verification, report preparation and GCS
-upload. If the exact model or effort is unavailable, leave that work pending.
+upload.
 
 For other workflows, preserve their required independence, model diversity and
 fallback rules. An explicit user route takes precedence over defaults. A task
@@ -56,8 +58,7 @@ For ss-code-review, the orchestrator and `correctness-reviewer`,
 an override. Other personas and bundled local prompt assets use the platform's
 balanced mid-tier model. In Claude Code this is the Sonnet class. In Codex,
 request that tier only when the native dispatch primitive supports an explicit
-model or custom-agent selector; otherwise inherit the session model. This is
-ss-code-review's supported fallback, not a fallback for exclusive workflow routes.
+model or custom-agent selector; otherwise inherit the session model.
 Record the resolved selection for each reviewer and apply it on every dispatch.
 Task wording alone cannot change the serving model.
 

@@ -14,7 +14,7 @@ and Jira-only workflows stop at their own outputs and do not invoke this playboo
 - Preview synchronization, publication, and readback
 - Forge, stacks, readiness, and babysitting
 
-For implementation and fix work, follow Staff's **Automatic delivery** scope in [`../SKILL.md`](../SKILL.md#autonomy). Read-only playbooks and explicitly limited requests perform only their authorized actions. During [Task complete](task-complete.md), workers execute their assigned sections and return results to Staff. Use [Staff config](../references/staff-config.md) for GitHub identity and the new PR assignee.
+For implementation and fix work, follow Staff's **Automatic delivery** scope in [`../SKILL.md`](../SKILL.md#autonomy). Read-only playbooks and explicitly limited requests perform only their authorized actions. During [Task complete](task-complete.md), workers execute their assigned sections and return results to Staff. Use [Staff config](../references/staff-config.md) for GitHub identity. For new PRs, set `pr_assignee` to the requested GitHub login or default to `github.user`.
 
 **Acceptance gate.** Apply [Acceptance and delivery](../references/implementation-scope.md#acceptance-and-delivery) before drafting readiness claims. Use its acceptance record to build Verification. Keep authorized draft publication separate from QA readiness when coverage is pending.
 
@@ -106,15 +106,15 @@ The first non-empty line of every PR body must be exactly `- [ ] QA`, including 
 
 **Task files.** Apply [Task files and cleanup](task-artifacts.md) at handoff, including local-only delivery and blocked publication. Keep plans, task progress and useful screenshots in the task archive; consume forge inputs and execution logs from scratch. Confirm retained evidence links survive cleanup before declaring the handoff complete.
 
-**Publish and read back.** Create or update the PR, then read its title, body, and head from the forge. Confirm that the title and body reflect the selected backend, the published body matches the reviewed draft, the selected template's headings appear once and in order, fenced blocks and links survived escaping, and the PR head still equals `draftHead`. If the head changed, refresh and publish again. Remove the temporary file after successful readback.
+**Publish and read back.** Create or update the PR, then read its title, body, and head from the forge. Confirm that the title and body reflect the selected backend, the published body matches the reviewed draft, the selected template's headings appear once and in order, fenced blocks and links survived escaping, and the PR head still equals `draftHead`. If the head changed, refresh and publish again. For a new PR, run `gh pr view "$pr_url" --json assignees --jq '.assignees[].login'` and confirm the list includes `$pr_assignee`. If missing, run `gh pr edit "$pr_url" --add-assignee "$pr_assignee"` and recheck. Report any unresolved assignment. Remove the temporary file after successful readback.
 
 Attach videos when they prove a claim. Do not paste full SHAs, swarm or arena lane recitals, lever-correction essays, file-by-file checklists, metric tables, or "CLEAN" verdicts. Put these details in a linked artifact. Do not use `## Summary` or `## Test plan` boilerplate. A commit body does not restate its subject.
 
 **Forge.** Use `gh` for every PR operation, including create, edit, view, watch, and merge. Run every `gh` command outside the sandbox with escalated permissions; credentials are stored in the macOS Keychain. A sandboxed authentication failure is not evidence that the user needs to log in. Rerun outside the sandbox first.
 
-**Size and stacks.** Prefer five narrow PRs to one large PR. A stack is a base-branch chain. The root PR targets trunk. Each child starts from its parent's exact tip and its PR targets the parent branch. Apply the Commits policy above when arranging later changes; published branches retain their history. Create a child with `gh pr create --draft --base <parent-branch>`. Retarget an existing child with `gh pr edit <pr> --base <parent-branch>`. Branch from trunk only for independent work. Rebase unpublished commits on trunk before substantial stack work.
+**Size and stacks.** Prefer five narrow PRs to one large PR. A stack is a base-branch chain. The root PR targets trunk. Each child starts from its parent's exact tip and its PR targets the parent branch. Apply the Commits policy above when arranging later changes; published branches retain their history. Create a child with `gh pr create --draft --assignee "$pr_assignee" --base "$parent_branch"`. Retarget an existing child with `gh pr edit <pr> --base <parent-branch>`. Branch from trunk only for independent work. Rebase unpublished commits on trunk before substantial stack work.
 
-**Readiness.** Open every PR as a draft with `gh pr create --draft`. Run `gh pr view <number>` before you refer to PR status.
+**Readiness.** Open every PR as a draft with `gh pr create --draft --assignee "$pr_assignee"`. Run `gh pr view <number>` before you refer to PR status.
 
 **Babysit.** Opening a PR does not start a babysit. Post the URL and keep building. Finish the phase or stack first. Run a separate babysit pass only when the user asks for one after the whole stack exists. A babysit for each new PR stalls the build and spends checks on commits that later waves restart. Push back when feedback drifts from intent.
 

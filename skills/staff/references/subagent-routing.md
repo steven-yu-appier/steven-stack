@@ -13,7 +13,7 @@ Use this contract whenever a skill delegates work. The workflow chooses the role
 
 ## Select a control method
 
-1. Check the actual tool schema and host policy before planning a fan-out. Use an authorized Orca worker or native subagent only when it can honor the requested model family, reasoning effort, access mode, and working directory. For supervised Orca work, follow the installed orchestration skill for worker launch and result collection. A skill does not override host restrictions on spawning or model selection.
+1. Check the actual tool schema and host policy before planning a fan-out. Apply the fallback in [Model routing](model-routing.md) before checking whether an authorized Orca worker or native subagent supports the resolved route, access mode and working directory. For supervised Orca work, follow the installed orchestration skill for worker launch and result collection. A skill does not override host restrictions on spawning or model selection.
 2. Otherwise, follow **Handle unavailable routes**. Do not silently substitute a model or claim that an independent worker ran.
 
 The host decides its own native tool syntax. `Task`, `Agent`, and similar names are examples of host APIs, not portable instructions.
@@ -64,4 +64,4 @@ When a route is prescribed, use its model and reasoning effort as native tool pa
 
 For Orca reviews, use a native Codex subagent or an attached terminal with enforced read-only access. If neither is available, apply the caller's fallback, including the [simplification review fallback](../../ss-simplify-code/SKILL.md#step-2-review-reuse-and-redundant-work).
 
-For optional helper work, continue in the parent and state that delegation was unavailable. For required delegation or independent judgment, including **architect**, **arena**, and **interrogate**, mark the affected step pending and name the missing model or access control. Continue only work that does not depend on that step; do not ship while required work is pending. Never replace independent review with the parent's opinion, silently downgrade a route, or label a write-capable child read-only because its prompt asks it not to edit.
+For optional helper work, continue in the parent and state that delegation was unavailable. For required delegation or independent judgment, including **architect**, **arena**, and **interrogate**, mark the affected step pending and name the unmet independence or access requirement. Continue only work that does not depend on that step; do not ship while required work is pending. Never replace independent review with the parent's opinion, silently downgrade a route, or label a write-capable child read-only because its prompt asks it not to edit.
