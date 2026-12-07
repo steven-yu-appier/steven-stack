@@ -388,6 +388,8 @@ surface that users see. You can also invoke these skills directly.
 ### Standalone tools
 
 - [`bro`](skills/bro/) restates the last message in simpler language without jargon.
+- [`wassup`](skills/wassup/) summarizes your active-sprint Jira Stories and Tasks,
+  including the latest comment exchanges, as a status and next-step table.
 - [`using-jira`](skills/using-jira/) handles Jira reads, drafts, writes,
   attachments, and readback. Engineering tasks keep numbered functional AC in
   their descriptions. AC self-verification

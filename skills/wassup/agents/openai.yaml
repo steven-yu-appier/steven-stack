@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wassup"
+  short_description: "Summarize active-sprint Jira work as a status table"
+  default_prompt: "Use $wassup to summarize my active-sprint Stories and Tasks."
+policy:
+  allow_implicit_invocation: false
