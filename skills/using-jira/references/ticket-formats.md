@@ -1,7 +1,6 @@
 # Story and survey formats
 
-For engineering tasks, use [Task description](task-description.md) and a separate
-[Implementation plan](implementation-plan.md). For the ticket types below, start
+For engineering tasks, use [Task description](task-description.md). For the ticket types below, start
 with `Goal` and `Acceptance Criteria`; add only sections needed for a confirmed
 decision, material boundary, or required evidence.
 

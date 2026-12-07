@@ -269,7 +269,7 @@ Staff uploads it using `upload-deletable-files`, then **using-jira**
 creates or updates the dedicated verification comment on the target issue with a short summary and
 the verified report link, then reads it back. Descriptions
 remain numbered functional AC. Report URLs require bucket access and are temporary,
-with a documented lifecycle of about 30 days; local archives retain the report.
+with a documented lifecycle of about 30 days.
 This is the engineer's record, not QA acceptance.
 
 The uploader requires Google Cloud CLI, a configured account and bucket permissions.
@@ -287,40 +287,11 @@ resolver also accepts optional `packs:` rule sources without requiring another
 plugin. Existing `.compound-engineering/` configuration is not read; copy any
 settings you want to keep into `.steven-stack/` yourself.
 
-Intermediate review artifacts use an owner-checked private runner directory.
-Final review reports use the task archive; consumed logs and intermediate files
-are removed at handoff under the shared task-files playbook.
+Code review writes its reports to a private run directory.
 The upstream `CE_PEER_*`, `CE_PACKS_CACHE_ROOT`, and `CROSS_MODEL_*` environment
 variable names and `ce-unified-plan/v1` input contract remain compatible.
 Upstream attribution and the MIT license are in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-### Task files and cleanup
-
-[Task files and cleanup](skills/staff/playbooks/task-artifacts.md) is shared by
-Staff playbooks and standalone artifact producers. Its bundled Python 3 helper
-derives the current account's `plans` directory under local-share data and a
-unique system scratch directory at runtime. Skills contain no machine-specific
-archive paths.
-
-Each archive uses `<JIRA-KEY>/<run-id>/`, or
-`_adhoc/<task-slug>/<run-id>/` without an unambiguous ticket. Preserve only the
-needed plan, task record and useful screenshots by default. Final review reports
-and other explicit deliverables stay in the archive. Execution logs, raw reviewer
-output, temporary harnesses and consumed decision trails stay in scratch and are
-removed at handoff after workers stop and durable evidence is checked. A pause
-records any scratch still needed for diagnosis; it is not a completed cleanup.
-External PR workflow skills retain their own archive policy.
-
-The helper's `finish` command removes only a named, marked scratch directory;
-it never sweeps a shared temporary root. Legacy agent leftovers require a
-separate scoped inventory and explicit deletion authorization. The playbook is
-agent guidance, not a host-wide filesystem hook, and writes still require the
-host's normal permissions. Run the focused helper checks with:
-
-```sh
-python3 -B -m unittest discover -s skills/staff/scripts -p test_task_artifacts.py -v
-```
 
 ### Principles
 
@@ -419,7 +390,7 @@ surface that users see. You can also invoke these skills directly.
 - [`bro`](skills/bro/) restates the last message in simpler language without jargon.
 - [`using-jira`](skills/using-jira/) handles Jira reads, drafts, writes,
   attachments, and readback. Engineering tasks keep numbered functional AC in
-  descriptions and implementation plans in comments. AC self-verification
+  their descriptions. AC self-verification
   publication follows Staff's Task comment rules, including standalone requests
   and retries. Formats live in its `references/` directory.
 - [`post-pending-review-comments`](skills/post-pending-review-comments/) writes

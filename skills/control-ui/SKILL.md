@@ -8,8 +8,6 @@ disable-model-invocation: true
 
 Use local browser automation to verify UI behavior with evidence. First reuse the repo's own Playwright, browser, or Electron harness if it exists; otherwise assemble a temporary local harness around the app's dev server or Chromium debug port.
 
-Read [Task files and cleanup](../staff/playbooks/task-artifacts.md) before saving output, including standalone use. Reuse the caller's task paths. Create the archive's screenshot directory and export its runtime path as `TASK_SCREENSHOTS` before running the examples. Keep console/network logs, profiles, and temporary browser data in task scratch; retain extra evidence only under that playbook's rules.
-
 ## What it is used for
 
 - Reproducing UI bugs that depend on real browser focus, keyboard input, scrolling, resizing, or rendering.
@@ -36,18 +34,17 @@ backend integration.
 
 ## Generic web harness
 
-Use the repo's installed browser tooling when possible. If the repo already has Playwright, a minimal one-off probe looks like:
+Use the repo's installed browser tooling. For either example, set `SCREENSHOT_DIR` to an existing absolute directory outside all worktrees.
 
 ```javascript
+import { join } from "node:path";
 import { chromium } from "playwright";
 
-const screenshotDir = process.env.TASK_SCREENSHOTS;
-if (!screenshotDir) throw new Error("Missing task screenshot directory");
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 await page.goto("http://127.0.0.1:<port>");
 await page.getByRole("button", { name: /submit/i }).click();
-await page.screenshot({ path: `${screenshotDir}/ui-after.png`, fullPage: true });
+await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, "ui-after.png"), fullPage: true });
 await browser.close();
 ```
 
@@ -58,10 +55,9 @@ Do not add Playwright as a project dependency just for this probe unless the use
 For Electron or a Chromium app launched with `--remote-debugging-port=<port>`, connect over CDP:
 
 ```javascript
+import { join } from "node:path";
 import { chromium } from "playwright";
 
-const screenshotDir = process.env.TASK_SCREENSHOTS;
-if (!screenshotDir) throw new Error("Missing task screenshot directory");
 const browser = await chromium.connectOverCDP("http://127.0.0.1:<debug-port>");
 const pages = browser.contexts().flatMap((context) => context.pages());
 let page;
@@ -80,7 +76,7 @@ if (!page) {
   throw new Error("No matching app page found");
 }
 
-await page.screenshot({ path: `${screenshotDir}/ui-cdp.png`, fullPage: true });
+await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, "ui-cdp.png"), fullPage: true });
 await browser.close();
 ```
 

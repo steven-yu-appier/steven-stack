@@ -10,8 +10,6 @@ Fan out N parallel attempts at the same task. Read every candidate end to end. P
 
 Route every delegate through [`../staff/references/subagent-routing.md`](../staff/references/subagent-routing.md). Arena requires independent workers. If a required route is unavailable, stop and report it.
 
-Read [Task files and cleanup](../staff/playbooks/task-artifacts.md) before assigning output paths. Reuse the caller's task paths. Candidate reports and rejected sketches are scratch; put the selected plan and useful screenshots in the archive and condense the synthesis decision into the task record. Retain a full candidate package only when explicitly requested.
-
 ## Start
 
 Open a todolist with one entry per phase before launching anything.
@@ -30,7 +28,7 @@ Give all N candidates the same task prompt.
 1. State the artifact each candidate is producing.
 2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. Use the rubric in Phase D. Candidates only see the task.
 3. Pick the runners. Use the caller's resolved candidate pool, or read [Model routing](../staff/references/model-routing.md#workflow-roles) for arena's default runner pool. Launch more when the arena covers multiple design directions. Use the same route N times when the work is generation-bound rather than judgment-sensitive.
-4. Assign output paths. Each candidate writes to its own location (a git worktree where possible, otherwise `<task-scratch>/arena/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
+4. Assign output paths. Give each candidate a separate directory outside the repository for its working files and rationale. Use separate worktrees for project code changes.
 
 ## Phase B: Fan out
 

@@ -8,7 +8,7 @@ At delivery, use the Task and its [acceptance record](implementation-scope.md). 
 
 Identify the branch, served revision, environment, role and [backend](jira-preview.md#select-the-backend-environment). Request missing ACs.
 
-For comparisons, the coordinator resolves the current PR base, verified stack parent or confirmed baseline and fetches missing objects. For local Before runs, use `git worktree add --detach "$TASK_SCRATCH/before" "$BASE_SHA"`. Verify HEAD and give the verifier the worker-visible absolute checkout path and both full SHAs. Remove the Before checkout with `git worktree remove` after use. Recheck the base before publication and refresh affected evidence if it moved.
+For comparisons, the coordinator resolves the current PR base, verified stack parent or confirmed baseline and fetches missing objects. For local Before runs, create a temporary directory with `before_root=$(mktemp -d) || exit 1` and run `git worktree add --detach "$before_root/before" "$BASE_SHA"`. Verify HEAD and give the verifier the worker-visible absolute checkout path and both full SHAs. Remove the Before checkout with `git worktree remove` after use. Recheck the base before publication and refresh affected evidence if it moved.
 
 Standalone verification authorizes the report upload and verification comment. Report failures for the implementer. Source fixes, Git delivery and Story preview sync belong to implementation. Local-only and draft requests retain the report locally. For uncommitted changes, record HEAD plus a diff fingerprint and keep the report local until the verified commit exists.
 
@@ -16,7 +16,7 @@ Standalone verification authorizes the report upload and verification comment. R
 
 If login or an undeployed backend blocks the target screen, assign one code worker to prepare a shared test login and [contract-backed fixtures](../../control-ui/references/api-response-interception.md) in scratch. Give verifiers the startup and reset commands after a smoke test shows the intended persona reached the screen and the app consumed the fixtures.
 
-Assign a fresh verifier distinct from the implementer. Pass the AC, source revisions, environment and task paths to [verify-this](../../verify-this/SKILL.md). Reuse evidence only while its requirements, source and environment still match. If independent verification is unavailable, record it as pending.
+Assign a fresh verifier distinct from the implementer. Pass the AC, source revisions, environment and checkout paths to [verify-this](../../verify-this/SKILL.md). Reuse evidence only while its requirements, source and environment still match. If independent verification is unavailable, record it as pending.
 
 Capture actual app screenshots with **control-ui**. Map each required state to its AC, screenshot path, revision, role and scenario. Compare Before and After with equivalent data, role and viewport. Reuse an image across ACs only when it proves each mapped claim. For unavailable backend behavior, intercept the contract-backed response and capture the UI after the app consumes it.
 
@@ -32,7 +32,7 @@ During implementation, fix FAIL results and refresh affected verification. An au
 
 ## 3. Present one HTML report
 
-Use [show-me](../../show-me/SKILL.md) in evidence-report mode to create a self-contained `index.html` in the [task archive](../playbooks/task-artifacts.md), with embedded screenshots and styles. Write in Traditional Chinese. Preserve original AC text and UI/API identifiers. Include the issue, branch, Before/After revisions, timestamp with UTC offset, environment, role, backend and outstanding checks.
+Use [show-me](../../show-me/SKILL.md) in evidence-report mode to create a self-contained `index.html` with embedded screenshots and styles in its own report directory. Write in Traditional Chinese. Preserve original AC text and UI/API identifiers. Include the issue, branch, Before/After revisions, timestamp with UTC offset, environment, role, backend and outstanding checks.
 
 Render the report with **control-ui**. Check every AC's observations, verdict, coverage and screenshot provenance against the verifier's record. Place screenshots and evidence gaps beside the corresponding result.
 
@@ -46,6 +46,6 @@ Keep upload integrity and browser readability pending until each check succeeds.
 
 Assign [using-jira](../../using-jira/SKILL.md) the named issue, branch, tested commit, confirmed GCS URL and per-AC results. Match the dedicated verification comment by recorded ID or unique issue/branch match. Verify author and visibility. Create one only after confirming none exists. Ambiguous matches leave publication pending.
 
-Update only the verification section. Preserve unrelated content, attachments and visibility. Include verification time, commit, PASS/FAIL/BLOCK counts, screenshot gaps, intercepted coverage, pending checks and the report link. Note that readers need bucket access and the object expires after about 30 days. Keep the local copy.
+Update only the verification section. Preserve unrelated content, attachments and visibility. Include verification time, commit, PASS/FAIL/BLOCK counts, screenshot gaps, intercepted coverage, pending checks and the report link. Note that readers need bucket access and the object expires after about 30 days.
 
 Read back the comment on the same issue under the active Jira/cache rules. Confirm the results, visibility and exact URL. Record the comment ID. Inspect uncertain writes before retrying. Report AC coverage, GCS publication and Jira readback separately.

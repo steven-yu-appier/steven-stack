@@ -14,8 +14,6 @@ and dispatch them through [Subagent routing](../references/subagent-routing.md).
    acceptance record and source pointers. For review-only requests, start here
    with the existing draft and return the findings.
 3. Present the [review package](../../jira-dev-task-from-story/references/breakdown-format.md),
-   including the proposed descriptions and plan comments. For a draft-only
-   request, return the package and open questions here.
-4. To publish, obtain approval of the ready tasks and their full content. Run
-   [Jira operations](jira-task.md) with the approved subset,
-   reviewed drafts, and recorded authorization. Keep other tasks as drafts.
+   for review. For a draft-only request, return the package and open questions here.
+4. Obtain approval for the ready tasks. Pass only their approved Jira fields,
+   Story relationships, and publication authorization to [Jira operations](jira-task.md).

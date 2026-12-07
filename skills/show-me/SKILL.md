@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 Help the user understand the current topic of conversation visually. Skip the preamble and keep prose brief. Pick the smallest view that makes the key point clear.
 
-For a saved HTML or image deliverable, use [Task files and cleanup](../staff/playbooks/task-artifacts.md). Keep the final requested view in the task archive and intermediate rendering files in scratch. Inline-only explanations need no archive.
-
 - Show logic or an algorithm as pseudocode:
 
 ```text
@@ -117,7 +115,7 @@ function expandSkill(command: string): string {
 }
 ```
 
-- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one focused HTML file. Choose a diagram, an infographic, or a short slide deck based on the point. Match the product's colors, type, spacing, and components. Use real labels and data, and support desktop and mobile. Then open it for the user. In Codex, open it in the file viewer. In Claude Code, run `open path/to/file.html` on macOS or `xdg-open path/to/file.html` on Linux.
+- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one focused HTML file outside the repository. Choose a diagram, an infographic, or a short slide deck based on the point. Match the product's colors, type, spacing, and components. Use real labels and data, and support desktop and mobile. Then open it for the user. In Codex, open it in the file viewer. In Claude Code, run `open path/to/file.html` on macOS or `xdg-open path/to/file.html` on Linux.
 
 ### Guidance
 
@@ -141,7 +139,7 @@ diagrams, recreated UI and screenshots of those substitutes cannot fill a
 required actual-app screenshot slot. Return missing capture requests to the
 verification owner; presentation must not fabricate or relabel evidence.
 
-Honor the caller's output path and format. For a GCS verification report, produce
+Use the requested format and a report directory outside the repository. For a GCS verification report, produce
 one self-contained `index.html`: inline CSS and any JavaScript, embed images as
 data URLs, and use in-page anchors for sections. Keep the summary easy to scan
 and place evidence beside its claim. Use text safely as text, not executable

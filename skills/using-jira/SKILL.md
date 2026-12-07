@@ -11,7 +11,7 @@ For account-specific operations, use [Staff config](../staff/references/staff-co
 
 The coordinator delegates this workflow to a Jira operations child using
 [Subagent routing](../staff/references/subagent-routing.md) for host controls.
-Pass the requested operation, targets, source pointers, task paths,
+Pass the requested operation, targets, source pointers,
 publication authority, and any known comment or attachment IDs. Follow active
 user and repository Jira instructions for reads, writes, credentials, and cache
 handling.
@@ -33,17 +33,15 @@ while preparing the parts already clear.
 
 ## Select the operation
 
-Read only the references needed for the request. Combine operations only when
-requested; a field update, description edit, or upload adds no plan comment.
+Read only the references needed for the request. Combine operations only when requested.
 
 | Request | Route |
 | --- | --- |
 | Clarify a Story or break it into tasks | Use **jira-dev-task-from-story** before publication-ready task drafting. |
 | Draft or publish AC verification results, including retries | Read [AC self-verification](../staff/references/ac-self-verification.md) for the verification comment on the named issue. Use the confirmed GCS report URL. |
-| Create an engineering task | [Task description](references/task-description.md) for AC; [Implementation plan](references/implementation-plan.md) for its plan comment. |
+| Create an engineering task | [Task description](references/task-description.md) for numbered functional AC. |
 | Create a Story, survey, or other ticket type | [Ticket formats](references/ticket-formats.md). |
-| Add or revise an implementation-plan comment | [Implementation plan](references/implementation-plan.md). |
-| Revise numbered AC or plan items | [Dated updates](references/dated-updates.md). |
+| Revise numbered AC | [Dated updates](references/dated-updates.md). |
 | Change fields, descriptions, or other comments | [Jira commands](references/jira-cli.md). Keep the change within the named fields or body. |
 | Upload or reference a file | [Attachment commands](references/jira-attachments.md). Upload-only requests stop after attachment readback. |
 | Add a relationship or hierarchy | [Relationship commands](references/issue-linking.md). |
@@ -56,7 +54,7 @@ repeating completed verification or authorize source changes.
 ## Prepare and execute
 
 - Select jarkdown for planning-time Story reads and acli or REST API for other Jira operations under [Jira read policy](../staff/references/jira-read-policy.md).
-- For drafts and payload files, follow [Task files and cleanup](../staff/playbooks/task-artifacts.md); reuse caller-supplied paths.
+- For Appier Jarvis FE Task descriptions, follow the [team writing convention](../jira-dev-task-from-story/references/appier-jarvis.md).
 - For authored text, apply **technical-writing** and **unslop**. Preserve domain terms, identifiers, sources, and confirmed decisions.
 - Before any Jira write, follow [Jira commands](references/jira-cli.md) for payloads, existing-content preservation, and readback. Attachment uploads follow their own command reference.
 

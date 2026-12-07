@@ -2,7 +2,7 @@
 
 ## Confirm requirements
 
-Keep one acceptance record in the existing plan or task notes. Retain source AC wording and numbering, identify FE scope, and attach the relevant source pointers. For unnumbered AC, assign stable numbers in source order. Record each affected input or state, its observable expected result, and the requirement or clarification that establishes it. A separate document is unnecessary.
+Keep one acceptance record in the conversation or in working notes outside the repository. Retain source AC wording and numbering, identify FE scope, and attach the relevant source pointers. For unnumbered AC, assign stable numbers in source order. Record each affected input or state, its observable expected result, and the requirement or clarification that establishes it. A separate document is unnecessary.
 
 Follow the source's declared authority. Product requirements and explicit owner decisions establish intent; AI suggestions, generated test cases, implementation notes, and current code are supporting evidence. `[AI][verified]` may establish a code fact, not product approval. Resolve contradictions among the story, QA copies, comments, Figma, and API contracts rather than silently choosing one. When the user reports an update, refresh Jira under its read policy, reconcile the changed scope, and invalidate affected expectations and evidence. Treat a later requirement change separately from an original implementation defect.
 

@@ -109,7 +109,7 @@ Candidates are `CODING_STANDARDS.md`, `CLAUDE.md`, and `AGENTS.md` at any depth.
 
 Complete this stage **before reading persona prompt assets, `references/dispatch-reviewers.md`, or entering Stage 4** — that reference's persona-file instructions are valid only once the exclusive peer-or-fallback route is bound. It owns the exclusive choice between a cross-model adversarial peer and the in-process `adversarial-reviewer`; later stages consume that choice and must not decide it again, except the fold-in did-not-run fallback or the fold-in in-process restore after a failed same-route rate-limit retry.
 
-Generate the review run ID now so both routes share one artifact directory:
+Set `SKILL_DIR` to the installed skill directory. Generate a review run ID so both routes share one output directory:
 
 ```bash
 SCRATCH_ROOT=$(python3 -c 'import runpy, sys; print(runpy.run_path(sys.argv[1])["jobs_root_base"]())' "$SKILL_DIR/scripts/peer-job-runner.py") || exit 1;
@@ -122,11 +122,6 @@ RUN_DIR="$SCRATCH_ROOT/ss-code-review/$RUN_ID";
 (umask 077; mkdir -p "$RUN_DIR") || exit 1; chmod 700 "$RUN_DIR" || exit 1;
 echo "$RUN_DIR";
 ```
-
-Resolve `SKILL_DIR` from the installed skill before the snippet. Keep the
-runner's root resolution and ownership checks; it is separate from the task
-archive. Assign `<report-dir>` as `<task-archive>/reviews/<run-id>/`. Only final
-report files belong there, not job state or per-reviewer intermediates.
 
 When adversarial was selected and scope is `local-aligned` or standalone, read `references/cross-model-review.md` from this skill's directory in full, attest the host, resolve and sanction one fixed route, and make its required egress announcement. Before start, write both orchestrator-owned inputs the reference defines: the dedicated host-vetted constraints file, and the separate untrusted semantic brief containing intent plus material risk divisions inferred from the current file inventory and diff. Do not embed the diff, mechanically copy every path, or combine the two files. Then start the detached peer job using the reference's exact invocation and persist its job ID, target, requested model/reasoning, and start epoch in working state.
 

@@ -70,11 +70,11 @@ Infer the PR from the current branch with `gh pr view --json number,url,headRefO
 
 ## Helper script
 
-Use `scripts/post_pending_review_threads.py` when possible. Resolve `SKILL_DIR` from this installed skill and use [Task files and cleanup](../staff/playbooks/task-artifacts.md) for the runtime scratch path. Keep unpublished manifests until the owning workflow has saved or delivered their content:
+Use `scripts/post_pending_review_threads.py` when possible. Set `SKILL_DIR` to the installed skill directory and `COMMENTS_FILE` to the prepared manifest.
 
 ```bash
 python3 "$SKILL_DIR/scripts/post_pending_review_threads.py" \
-  --comments "$TASK_SCRATCH/review-comments.json"
+  --comments "$COMMENTS_FILE"
 ```
 
 Optional flags:

@@ -15,8 +15,7 @@ Default to building the lever. Skip it only when the task is trivial, a couple o
 - Codemod or script for edits, generator for repetitive files, a dump-to-sqlite query for analysis, a rerunnable check for verification.
 - If a script can process every unit in one pass, run it yourself instead of assigning manual edits to delegates.
 - When you fan work out to subagents, write the lever as a skill they all read: the recipe, the verification contract, and the edit boundaries in one artifact. Keep it outside the delegates' write scope so they can't quietly edit the contract.
-- Applying this principle produces a file. If you cited it and there is no codemod, script, generator, or delegate skill in the diff, you didn't apply it.
-- Commit the lever when the work outlives the session.
+- Keep one-off tools outside the repository. Commit a reusable tool when it is a project deliverable.
 
 **Balance:** The bar is triviality, not repetition. A one-off still earns a lever when the lever is what makes the work checkable. Per the [Laziness Protocol](../principle-laziness-protocol/SKILL.md), build the smallest script that does or proves the job, never a framework.
 

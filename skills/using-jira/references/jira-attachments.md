@@ -8,13 +8,14 @@ reference only for separately requested Jira attachments.
 Use only the requested operation. Run uploads and acli outside the sandbox
 through an interactive login zsh. Python 3, curl, and acli come from PATH.
 
-Set `SKILL_DIR` to this skill's installed directory; reuse `TASK_SCRATCH`.
+Set `SKILL_DIR` to this skill's installed directory.
 Set `KEY`, `FILE`, and, for comment updates, `COMMENT_ID` to the requested targets.
 
 ```sh
 attachment="$SKILL_DIR/scripts/jira-attachment.py"
-receipt="$TASK_SCRATCH/upload.json"
-payload="$TASK_SCRATCH/attachment.adf.json"
+work_dir=$(mktemp -d) || exit 1
+receipt="$work_dir/upload.json"
+payload="$work_dir/attachment.adf.json"
 ```
 
 ## Upload a file
@@ -37,7 +38,7 @@ acli jira workitem comment create --key "$KEY" --body-file "$payload" --json
 
 ```sh
 python3 "$attachment" adf "$receipt" \
-  --body "$TASK_SCRATCH/existing.adf.json" --output "$payload" &&
+  --body "$work_dir/existing.adf.json" --output "$payload" &&
 acli jira workitem comment update --key "$KEY" --id "$COMMENT_ID" --body-adf "$payload"
 ```
 
@@ -45,11 +46,11 @@ acli jira workitem comment update --key "$KEY" --id "$COMMENT_ID" --body-adf "$p
 
 ```sh
 python3 "$attachment" adf "$receipt" \
-  --body "$TASK_SCRATCH/existing.adf.json" --output "$payload" &&
+  --body "$work_dir/existing.adf.json" --output "$payload" &&
 acli jira workitem edit --key "$KEY" --description-file "$payload" --yes --json
 ```
 
-For either update, prepare the complete original body as `existing.adf.json`
+For either update, prepare the complete original body as `$work_dir/existing.adf.json`
 under [Jira CLI operations](jira-cli.md). If unavailable, leave that update pending.
 Add `--index N` to the `adf` command for a requested top-level insertion position.
 Read back through acli or REST API after writes and verify the requested change.

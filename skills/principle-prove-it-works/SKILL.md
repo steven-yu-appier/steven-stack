@@ -32,4 +32,4 @@ When verifying delegated work, inspect the actual output artifact (git diff, fil
 
 Write and run a deterministic comparison script when practical. Keep its output so a reviewer can repeat the check.
 
-Keep the artifact visible for the human. Commit it only for large or complex work where the trail has to be auditable later, like a big port or migration (the **show-me-your-work** skill).
+Give the reviewer a link or path to the evidence outside the repository.

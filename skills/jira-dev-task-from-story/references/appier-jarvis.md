@@ -2,6 +2,7 @@
 
 Use the project, team and ticket defaults from [Staff config](../../staff/references/staff-config.md). Confirm the work belongs to that team.
 
+- Use Traditional Chinese by default for FE Task descriptions and working implementation plans. Preserve the original domain terms and identifiers.
 - Infer issue type, title prefix, sprint, and Story relationship from related
   tasks. Discover metadata through the installed `acli` outside the sandbox.
   Read the source Story through jarkdown during breakdown and planning. Use acli

@@ -8,8 +8,6 @@ disable-model-invocation: true
 
 Exercise the interactive CLI with deterministic inputs through a local harness. First reuse the repo's own test/demo harness if it exists; otherwise assemble a temporary harness from standard local tools.
 
-Read [Task files and cleanup](../staff/playbooks/task-artifacts.md) before saving output, including standalone use. Reuse the caller's archive and scratch paths. Keep raw transcripts and profiles in scratch; record useful results in the task record and retain a demo only when it is a deliverable.
-
 ## What it is used for
 
 - Reproducing CLI/TUI bugs with deterministic input.
@@ -26,7 +24,7 @@ Read [Task files and cleanup](../staff/playbooks/task-artifacts.md) before savin
 4. Capture the current screen before interacting.
 5. Send one action at a time: text, Enter, arrows, Escape, Ctrl-C, resize.
 6. Wait for a concrete screen pattern or prompt before the next action.
-7. Save the transcript and any profile artifacts.
+7. Save transcripts and profiles outside the repository.
 8. Kill the session cleanly.
 
 ## Harness options
@@ -107,6 +105,6 @@ If the CLI needs richer terminal control, use `pty.fork()` or an existing PTY li
 
 - Prefer deterministic waits over sleeps. If you must sleep, explain why.
 - Do not send credentials or destructive commands into a controlled session.
-- Keep a temporary harness in task scratch unless the repo already has a testing/demo harness.
+- Reuse the repository's test or demo harness when available.
 - Do not hard-code paths from another repository. Adapt commands to the current repo's scripts and runtime.
 - Clean up tmux sessions, temp dirs, inspector processes, and demo artifacts unless the user asks to keep them.

@@ -15,7 +15,7 @@ A sandbox authentication failure requires a retry outside the sandbox, not a log
 ## Create or update
 
 Set the variables for the selected operation. `ADF_FILE` contains the complete
-ADF document in task scratch. Run only the requested command.
+ADF document in a temporary file. Run only the requested command.
 
 | Operation          | Command                                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------ |

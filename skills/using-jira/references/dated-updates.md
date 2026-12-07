@@ -1,9 +1,9 @@
-# Date AC and plan revisions
+# Date AC revisions
 
 | Change                                             | Date prefix                                                   |
 | -------------------------------------------------- | ------------------------------------------------------------- |
 | Initial draft                                      | None.                                                         |
-| Added or substantively revised AC/plan item | Add the current date at the start of the item's visible text. |
+| Added or substantively revised AC | Add the current date at the start of the item's visible text. |
 | Previously dated item revised again                | Replace the leading prefix with the new date.                 |
 | Unchanged item                                     | Preserve its text, date, and order.                           |
 
@@ -24,7 +24,4 @@ Insert this ADF node before the item's other text, substituting today's date:
 }
 ```
 
-Date the changed instruction itself, not the comment heading or a separate log.
-Replace obsolete instructions; retain a dated reason in the plan when a removed
-requirement needs explanation. Follow [Jira commands](jira-cli.md) for publication
-and formatting readback.
+Follow [Jira commands](jira-cli.md) for publication and formatting readback.

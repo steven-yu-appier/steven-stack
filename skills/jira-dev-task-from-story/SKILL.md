@@ -15,9 +15,6 @@ Identify uncovered work and draft the tasks needed to deliver it. Apply
 [Story breakdown and planning](../staff/playbooks/story-breakdown.md) owns the
 subsequent review and publication approval.
 
-Use [Task files and cleanup](../staff/playbooks/task-artifacts.md) for local
-planning artifacts, reusing the caller's archive and scratch paths when supplied.
-
 ## Ground the scope
 
 1. Resolve the Story key, target repositories, and requested scope. Start with the
@@ -61,10 +58,9 @@ evidence that the behavior is already satisfied. Explain deliberate exclusions
 and dependencies between tasks.
 
 Use [Breakdown format](references/breakdown-format.md) for the review package.
-Draft each task using [Task description](../using-jira/references/task-description.md)
-and [Implementation plan](../using-jira/references/implementation-plan.md).
-For revisions, apply [Dated updates](../using-jira/references/dated-updates.md).
-Keep ticket text and plan detail in their respective destinations.
+Draft the Jira fields using [Task description](../using-jira/references/task-description.md).
+Keep the implementation plan in the working review package. Tie its steps to
+the assigned Story AC and confirmed scope.
 
 Mark a task ready for publication review when its AC, code entry points, and
 dependencies are established, with no open decision blocking acceptance or

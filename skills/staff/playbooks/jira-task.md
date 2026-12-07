@@ -1,7 +1,6 @@
 ### Jira operations
 
-Use for Jira operations, including task creation, implementation plan comments,
-and posting an existing verification report. Staff runs fresh Task or Story verification under [AC self-verification](../references/ac-self-verification.md).
+Use for Jira operations, including task creation and posting an existing verification report. Staff runs fresh Task or Story verification under [AC self-verification](../references/ac-self-verification.md).
 Apply [Staff's Jira scope](../SKILL.md#autonomy).
 
 1. Identify the target tasks, source material, requested fields, and authorization.

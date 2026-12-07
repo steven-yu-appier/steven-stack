@@ -41,23 +41,11 @@ Do not use this for vague claims like "the code is cleaner". Ask for a measurabl
 - Performance: same-machine baseline/treatment timings or CPU profiles.
 - Memory: heap snapshots before and after the suspected operation.
 
-## Artifact layout
+## Comparison evidence
 
-Read [Task files and cleanup](../staff/playbooks/task-artifacts.md) before writing artifacts, including standalone use. Capture raw baseline, treatment and comparison output in scratch:
-
-```text
-<task-scratch>/verify-this/<claim-slug>/
-├── claim.md
-├── timeline.md
-├── baseline/
-├── treatment/
-├── diff/
-└── verdict.md
-```
+When saving a comparison, keep the baseline, treatment and diff for each claim outside the repository.
 
 If artifacts may contain sensitive code, prompts, screenshots, HTTP bodies, or heap data, keep only the minimal inline evidence unless the user agrees to disk storage.
-
-Before cleanup, put the claim, measured result and limitations in the archived task record and useful screenshots in its screenshot directory. Preserve additional raw artifacts only when they are necessary deliverables. The task owner finishes cleanup after consuming this verdict.
 
 ## Verdict rules
 

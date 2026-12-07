@@ -8,6 +8,7 @@ Use this contract whenever a skill delegates work. The workflow chooses the role
 - Model routes
 - Enforce access
 - Build the child prompt
+- Stop delegated work
 - Use a native subagent tool
 - Handle unavailable routes
 
@@ -37,7 +38,7 @@ Confirm Full Access on the target Codex writer before dispatch. If its effective
 
 Keep read-only workers in that mode for the whole task. Do not approve a switch to write access. Claude plan mode restricts tools through its permission system. It is not an OS sandbox. Disable mutating MCP tools and other write-capable extensions for either kind. If the available controls cannot enforce the required access, treat the route as unavailable.
 
-For write delegates, assign a unique subdirectory of the task owner's scratch under [Task files and cleanup](../playbooks/task-artifacts.md). Pass the archive and scratch paths as runtime inputs. Keep source edits in the assigned worktree. Do not grant broader access just to save a report. Children return results without deleting shared task files; the parent condenses important results into the task record and owns cleanup.
+Keep source edits in the delegate's assigned worktree. Choose a writable report path outside every worktree.
 
 ## Build the child prompt
 
@@ -55,6 +56,10 @@ Every child prompt includes:
 Read-only children return text. The parent saves long replies to the assigned report path. Never relax read-only access to obtain a report file. Collect results through the selected host.
 
 Tell a write-capable child which files it owns. Give concurrent writers separate worktrees or disjoint files. The parent reads every report and reviews every diff. The parent writes the final synthesis.
+
+## Stop delegated work
+
+When the owner asks to stop, acknowledge the request immediately in the original conversation. Stop the affected workers and any jobs they started. Check their status and report which stopped and which are still running or unconfirmed. Continue only work outside the stopped scope that the owner still authorizes.
 
 ## Use a native subagent tool
 

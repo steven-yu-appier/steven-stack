@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Show me your work
 
-Keep one canonical log.
+Keep one decision log outside the repository.
 
 ## The format
 
@@ -39,12 +39,6 @@ Use the helper `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <re
 
 Log decision points and checkpoints, not every action: a fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker found, a gate fixed. For loop runs, one row per iteration. Skip the trivial and self-evident.
 
-## Where it lives
-
-Read [Task files and cleanup](../staff/playbooks/task-artifacts.md). By default the log is a working artifact in task scratch, not committed. Before cleanup, condense significant decisions and durable evidence pointers into the archived task record. Delete the consumed TSV after its audit; retain it only when it is an explicit deliverable.
-
-Commit it only when explicitly requested; committed documentation remains owned by the project.
-
 ## Rules
 
 - One row is one decision or checkpoint.
@@ -73,12 +67,9 @@ Before handing back, spawn a subagent on a different model family from the one t
 
 Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
 
-Carry any material flags into the archived task record before scratch cleanup.
-At handoff, link that durable summary rather than the deleted working TSV.
-
 ## Reviewing the trail
 
-Read top to bottom, follow the evidence pointers, spot-check. GitHub renders a committed TSV as a table. `column -s$'\t' -t decisions.tsv` renders it in a terminal.
+Read top to bottom, follow the evidence pointers, spot-check. `column -s$'\t' -t decisions.tsv` renders it in a terminal.
 
 ## Composing this skill
 

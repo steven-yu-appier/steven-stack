@@ -1,7 +1,6 @@
 # Story breakdown review format
 
-Keep the review package in the caller's task archive and reuse its acceptance
-record. Show full proposed descriptions and comments for publication approval.
+Reuse the Story's acceptance record. Show the full proposed Task descriptions for publication approval.
 Link supporting investigations and designs. Omit empty sections.
 
 ```markdown
@@ -16,8 +15,12 @@ Confirmed outcomes, material boundaries, clarifications, and source pointers.
 
 ## Proposed tasks
 
-For each task: title, owner or role, proposed Jira metadata and Story
-relationship, numbered functional AC in the description, and implementation plan comment.
+For each task: title, owner or role, proposed Jira metadata, Story relationship,
+and numbered functional AC in the description.
+
+## Implementation plan for review
+
+For each task, link the relevant AC and outline the code changes and verification steps.
 
 ## Side effects and ordering
 

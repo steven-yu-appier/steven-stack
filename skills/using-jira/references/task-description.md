@@ -34,8 +34,7 @@ Screenshot: <url|string>
 - Omit a Figma or Screenshot line when no applicable reference is available.
 - Cite AC by group name and item number in plans and verification comments.
   Encode the numbered AC as ADF `orderedList` with `listItem` nodes.
-- Put implementation context, paths, branch details, design decisions, and
-  development checks in the plan comment. Keep Story relationships in metadata.
+- Keep Story relationships in metadata.
 - When revising AC, preserve unchanged group names, wording, and order; apply
   [Dated updates](dated-updates.md) to changed items.
 - Record verification results under
