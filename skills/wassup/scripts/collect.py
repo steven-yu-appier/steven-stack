@@ -137,6 +137,7 @@ def main():
     if not jira_user:
         sys.exit("staff-config has no jira.user")
     roles = Roles(config)
+    site = config.get("jira", {}).get("site") or "appier.atlassian.net"
 
     auth = run(["acli", "jira", "auth", "status"])
     auth_email = next((line.split(":", 1)[1].strip() for line in auth.splitlines()
@@ -184,6 +185,7 @@ def main():
         status = f.get("status") or {}
         return {
             "key": key,
+            "url": f"https://{site}/browse/{key}",
             "type": (f.get("issuetype") or {}).get("name"),
             "summary": f.get("summary"),
             "status": status.get("name"),

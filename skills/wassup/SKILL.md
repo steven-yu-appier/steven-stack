@@ -25,7 +25,7 @@ The default board is 406 (AI project, active sprint). A board ID or board URL in
 The script returns JSON:
 
 - `active[]`: one entry per row. `story` is the Story, or `null` for a standalone Task. `tasks[]` are the owner's Tasks under that Story.
-- Each issue has its Jira `status`, `updated`, linked `prs` (title contains the key), and `comments.recent[]` with `author`, `role` (`owner`, `pm`, `be`, `qa`, `other`), `created`, `updated`, and `text`.
+- Each issue has its Jira `url`, `status`, `updated`, linked `prs` (title contains the key), and `comments.recent[]` with `author`, `role` (`owner`, `pm`, `be`, `qa`, `other`), `created`, `updated`, and `text`.
 - `closed[]`: rows whose owner items are all Done or Won't Do.
 
 A Task belongs to a Story through its parent or a linked Story. The script does that grouping, so do not regroup rows.
@@ -60,12 +60,12 @@ Write the table in Traditional Chinese, in the plain, short style of **bro**. Ke
 ```
 | story/task | status | next step |
 | --- | --- | --- |
-| CAMD-29109 margin goal ui | 已開 PR | 補齊驗證 |
-| CAMD-27261 tiered adj. | PM 已回覆 | review impl. plan again |
-| CAMD-29077 SSH batch edit survey | 已發佈 open question 留言 | 等待 BE 確認 |
+| [CAMD-29109 margin goal ui](https://appier.atlassian.net/browse/CAMD-29109) | 已開 PR | 補齊驗證 |
+| [CAMD-27261 tiered adj.](https://appier.atlassian.net/browse/CAMD-27261) | PM 已回覆 | review impl. plan again |
+| [CAMD-29077 SSH batch edit survey](https://appier.atlassian.net/browse/CAMD-29077) | 已發佈 open question 留言 | 等待 BE 確認 |
 ```
 
-- **story/task**: The Story key and a short title for Story rows. The Task key and a short title for standalone Tasks. Keep the short title to a few words a reader recognizes.
+- **story/task**: The Story key and a short title for Story rows. The Task key and a short title for standalone Tasks. Keep the short title to a few words a reader recognizes. Make the whole cell a Markdown link to the row's issue `url`: the Story for a Story row, the Task for a standalone Task. The link lets the owner open the issue straight from the table.
 - **status**: 15 units or fewer. State what is true now.
 - **next step**: 20 units or fewer. Name the action, and the person if it is not the owner.
 - Count each CJK character as one unit and each English word or key as one unit. For example, `已發佈 open question 留言` is 7 units.
