@@ -2,7 +2,7 @@
 
 ## Confirm requirements
 
-Keep one acceptance record in the conversation or in working notes outside the repository. Retain source AC wording and numbering, identify FE scope, and attach the relevant source pointers. For unnumbered AC, assign stable numbers in source order. Record each affected input or state, its observable expected result, and the requirement or clarification that establishes it. A separate document is unnecessary.
+Keep one acceptance record in the conversation or in working notes outside the repository. Retain source AC wording and IDs, identify FE scope, and attach the relevant source pointers. Give each AC without an ID a stable ID in source order. Add each requirement that the owner adds in the conversation as its own AC. Record each affected input or state, its observable expected result, and the requirement or clarification that establishes it. A separate document is unnecessary.
 
 Follow the source's declared authority. Product requirements and explicit owner decisions establish intent; AI suggestions, generated test cases, implementation notes, and current code are supporting evidence. `[AI][verified]` may establish a code fact, not product approval. Resolve contradictions among the story, QA copies, comments, Figma, and API contracts rather than silently choosing one. When the user reports an update, refresh Jira under its read policy, reconcile the changed scope, and invalidate affected expectations and evidence. Treat a later requirement change separately from an original implementation defect.
 
@@ -25,7 +25,7 @@ If sources still allow different observable outcomes or contain an unresolved `[
 
 This gate passes when every affected result has a requirement source or recorded owner decision. Calling a plan "confirmed" is insufficient. Re-enter the gate whenever new ambiguity or conflicting evidence appears.
 
-For Jira task numbered AC, [resolve the Before source](ac-self-verification.md#1-resolve-the-verification-scope) before source changes and confirm it again at verification.
+For a Jira bug fix, [resolve the Before source](ac-self-verification.md#1-resolve-the-verification-scope) before source changes and confirm it again at verification.
 
 For frontend tasks with a selectable backend, [select the environment](jira-preview.md#select-the-backend-environment) from the confirmed scope and carry it into verification and PR delivery.
 
@@ -41,7 +41,7 @@ Before writing or changing a behavioral assertion, trace its expected result to 
 
 The delivery owner compares the final artifact with the original AC and design sources, not just the implementation report or passing tests. Account for added behavior against the confirmed scope and remove unsupported additions.
 
-Exercise the applicable flows and states in the real application. For Figma acceptance, compare exact copy and casing, complete tooltip text, component variants, dimensions, typography, colors, spacing, and placement in the affected states. Verify conditional content, filtered counts, and empty/loading/error states where relevant. Reusing a DS component or checking one happy path does not complete this comparison. For Jira task AC self-verification, follow its required per-AC screenshot contract. Other acceptance work selects evidence appropriate to the claim.
+Exercise the applicable flows and states in the real application. For Figma acceptance, compare exact copy and casing, complete tooltip text, component variants, dimensions, typography, colors, spacing, and placement in the affected states. Verify conditional content, filtered counts, and empty/loading/error states where relevant. Reusing a DS component or checking one happy path does not complete this comparison. Every acceptance includes actual app screenshots of the verified states. For Jira Task or Story work, follow the per-AC screenshot contract of AC self-verification.
 
 Record observed results with the tested source revision and environment. Separate intercepted frontend behavior, live API save/reopen, and backend execution coverage. A merged backend contract or Done ticket does not establish the serving deployment. A local operand investigation supports only that operand's conclusion.
 
@@ -49,4 +49,4 @@ Acceptance passes when every applicable result has a confirmed source and curren
 
 Opening a PR formats this record into reviewer targets. Refresh affected acceptance after requirement or source changes and rebuild the handoff claims from the current results.
 
-For Jira task numbered AC, run [AC self-verification](ac-self-verification.md) at delivery to compose **verify-this** and **show-me**, upload the HTML report to GCS, and publish its summary/link in Jira.
+For every Jira Task or Story implementation round, run [AC self-verification](ac-self-verification.md) at delivery to compose **verify-this** and **show-me**, upload the HTML report to GCS, and publish its summary/link in Jira.

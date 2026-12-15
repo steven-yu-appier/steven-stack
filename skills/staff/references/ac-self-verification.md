@@ -4,11 +4,11 @@ Staff coordinates the verification worker and a separate Jira worker. Use [model
 
 ## 1. Resolve the verification scope
 
-At delivery, use the Task and its [acceptance record](implementation-scope.md). For standalone verification, read the named Task or Story through **using-jira** under the active Jira read policy. Use that issue's AC and publish the report comment on that same key. Linked issues provide context. Preserve AC wording and numbering. Assign stable numbers in source order where needed.
+At delivery, use the Task or Story and its [acceptance record](implementation-scope.md). For standalone verification, read the named Task or Story through **using-jira** under the active Jira read policy. Use that issue's AC and publish the report comment on that same key. Linked issues provide context. Preserve AC wording and IDs. Give each AC without an ID a stable ID in source order. Add each requirement that the owner added in the conversation as its own AC, with its source.
 
 Identify the branch, served revision, environment, role and [backend](jira-preview.md#select-the-backend-environment). Request missing ACs.
 
-For comparisons, the coordinator resolves the current PR base, verified stack parent or confirmed baseline and fetches missing objects. For local Before runs, create a temporary directory with `before_root=$(mktemp -d) || exit 1` and run `git worktree add --detach "$before_root/before" "$BASE_SHA"`. Verify HEAD and give the verifier the worker-visible absolute checkout path and both full SHAs. Remove the Before checkout with `git worktree remove` after use. Recheck the base before publication and refresh affected evidence if it moved.
+Only a bug fix needs Before and After screenshots. Other work verifies the After state only and needs no Before run. For a bug fix, the coordinator resolves the current PR base, verified stack parent or confirmed baseline and fetches missing objects. For local Before runs, create a temporary directory with `before_root=$(mktemp -d) || exit 1` and run `git worktree add --detach "$before_root/before" "$BASE_SHA"`. Verify HEAD and give the verifier the worker-visible absolute checkout path and both full SHAs. Remove the Before checkout with `git worktree remove` after use. Recheck the base before publication and refresh affected evidence if it moved.
 
 Standalone verification authorizes the report upload and verification comment. Report failures for the implementer. Source fixes, Git delivery and Story preview sync belong to implementation. Local-only and draft requests retain the report locally. For uncommitted changes, record HEAD plus a diff fingerprint and keep the report local until the verified commit exists.
 
@@ -18,7 +18,7 @@ If login or an undeployed backend blocks the target screen, assign one code work
 
 Assign a fresh verifier distinct from the implementer. Pass the AC, source revisions, environment and checkout paths to [verify-this](../../verify-this/SKILL.md). Reuse evidence only while its requirements, source and environment still match. If independent verification is unavailable, record it as pending.
 
-Capture actual app screenshots with **control-ui**. Map each required state to its AC, screenshot path, revision, role and scenario. Compare Before and After with equivalent data, role and viewport. Reuse an image across ACs only when it proves each mapped claim. For unavailable backend behavior, intercept the contract-backed response and capture the UI after the app consumes it.
+Every verification needs actual app screenshots. Capture them with **control-ui** when you observe each state, including runs in the owner's signed-in browser. A text observation without a screenshot does not complete the evidence. Map each required state to its AC, screenshot path, revision, role and scenario. For a bug fix, compare Before and After with equivalent data, role and viewport. Reuse an image across ACs only when it proves each mapped claim. For unavailable backend behavior, intercept the contract-backed response and capture the UI after the app consumes it.
 
 In scratch `record.md`, use one `## AC <id>` section per assigned AC. Record:
 
@@ -32,7 +32,9 @@ During implementation, fix FAIL results and refresh affected verification. An au
 
 ## 3. Present one HTML report
 
-Use [show-me](../../show-me/SKILL.md) in evidence-report mode to create a self-contained `index.html` with embedded screenshots and styles in its own report directory. Write in Traditional Chinese. Preserve original AC text and UI/API identifiers. Include the issue, branch, Before/After revisions, timestamp with UTC offset, environment, role, backend and outstanding checks.
+Use [show-me](../../show-me/SKILL.md) in evidence-report mode to create a self-contained `index.html` with embedded screenshots and styles in its own report directory. Write in Traditional Chinese. Preserve original AC text and UI/API identifiers. Include the issue, branch, tested revision, Before revision for a bug fix, timestamp with UTC offset, environment, role, backend and outstanding checks.
+
+Each round publishes one complete report for the current revision. The report covers every AC of the issue, including ACs from earlier rounds, with the latest verdict and screenshots of each. Do not publish a patch report that lists only the changes of this round, and do not append sections to an earlier report. Earlier evidence can appear in the complete report only while its requirements, source and environment still match.
 
 Render the report with **control-ui**. Check every AC's observations, verdict, coverage and screenshot provenance against the verifier's record. Place screenshots and evidence gaps beside the corresponding result.
 

@@ -14,7 +14,7 @@ Before changing behavior or writing acceptance tests, read [Implementation scope
 
 When choosing a branch for Jira implementation, follow [Jira branches](playbooks/opening-a-pr.md#jira-branches).
 
-For Jira Tasks with numbered AC, read [AC self-verification](references/ac-self-verification.md) before implementation and run it at delivery.
+For every Jira Task or Story implementation round, read [AC self-verification](references/ac-self-verification.md) before implementation and run it at delivery. A requirement the owner adds in the conversation is an AC of that round.
 
 **Standalone verification.** `Verify the task <KEY>` or `Verify the story <KEY>` runs [AC self-verification](references/ac-self-verification.md) through GCS publication and Jira comment readback on the named issue. For drafts, local-only runs or publication retries, follow the same reference within the requested scope.
 
@@ -86,7 +86,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Automatic delivery.** `Build the plan` implements the confirmed plan. When implementation or a fix settles, run [Task complete](playbooks/task-complete.md) automatically, including task-scoped commit, normal push, PR delivery and applicable Jira publication. Use [Staff config](references/staff-config.md) for account and assignment settings.
+**Automatic delivery.** `Build the plan` implements the confirmed plan. When implementation or a fix settles, run [Task complete](playbooks/task-complete.md) automatically, including task-scoped commit, normal push, PR delivery and applicable Jira publication. Task complete owns the only delivery question of each round. Use [Staff config](references/staff-config.md) for account and assignment settings.
 
 Read-only and review-only requests authorize inspection and reporting, not source edits, comment cleanup, commits, or runtime changes. A playbook or delegated skill cannot expand that authorization. This is a workflow constraint, not a claim that the host enforces a read-only sandbox.
 
