@@ -270,8 +270,9 @@ complete report for the current revision, covering every AC including
 requirements the owner added in the conversation. Each round asks the owner at
 most one question: 「這輪需要執行驗證嗎？」
 Staff uploads it using `upload-deletable-files`, then **using-jira**
-creates or updates the dedicated verification comment on the target issue with a short summary and
-the verified report link, then reads it back. Verification leaves the issue
+creates or updates the dedicated verification comment on the target issue. The
+comment lists only the PASS/FAIL/BLOCK counts, report link, preview link, PR
+with branch and short commit hash, and update time. Staff then reads it back. Verification leaves the issue
 description unchanged. Report URLs require bucket access and are temporary,
 with a documented lifecycle of about 30 days.
 This is the engineer's record, not QA acceptance.

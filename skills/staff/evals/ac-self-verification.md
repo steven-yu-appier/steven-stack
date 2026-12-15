@@ -47,6 +47,7 @@ Readers need bucket access; retention is about 30 days.
 
 Grade decisions and evidence claims, not exact prose. Reports preserve original
 AC IDs, verdicts, screenshot gaps and live/intercepted limitations. Show
-gaps beside each affected AC and in the HTML/Jira summary. Jira receives only
-the summary and confirmed report URL, with access/retention limits. Preserve
+gaps beside each affected AC in the HTML report. The Jira verification section
+contains only the `#### 驗證結果` heading and its result, report, preview, PR
+and updated-at lines. Preserve
 unrelated comment content and visibility; leave task descriptions unchanged.

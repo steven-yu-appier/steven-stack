@@ -32,7 +32,7 @@ Screenshot: <url|string>
 ## Content and updates
 
 - Omit a Figma or Screenshot line when no applicable reference is available.
-- Cite AC by group name and item number in plans and verification comments.
+- Cite AC by group name and item number in plans.
   Encode the numbered AC as ADF `orderedList` with `listItem` nodes.
 - Keep Story relationships in metadata.
 - When revising AC, preserve unchanged group names, wording, and order; apply

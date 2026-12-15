@@ -46,8 +46,19 @@ Keep upload integrity and browser readability pending until each check succeeds.
 
 ## 5. Publish a Jira summary and link
 
-Assign [using-jira](../../using-jira/SKILL.md) the named issue, branch, tested commit, confirmed GCS URL and per-AC results. Match the dedicated verification comment by recorded ID or unique issue/branch match. Verify author and visibility. Create one only after confirming none exists. Ambiguous matches leave publication pending.
+Assign [using-jira](../../using-jira/SKILL.md) the named issue, branch, tested commit, confirmed GCS URL, PASS/FAIL/BLOCK counts, PR URL and the preview URLs from the current PR body. Match the dedicated verification comment by recorded ID or unique issue/branch match. Verify author and visibility. Create one only after confirming none exists. Ambiguous matches leave publication pending.
 
-Update only the verification section. Preserve unrelated content, attachments and visibility. Include verification time, commit, PASS/FAIL/BLOCK counts, screenshot gaps, intercepted coverage, pending checks and the report link. Note that readers need bucket access and the object expires after about 30 days.
+Update only the verification section. Preserve unrelated content, attachments and visibility. The verification section contains only these lines:
+
+```markdown
+#### 驗證結果
+- result: <x> PASS, <y> FAIL, <z> BLOCK
+- report: <confirmed GCS report URL>
+- preview: <preview URL>
+- PR: <PR URL> (`<branch>` @ `<short commit hash>`)
+- updated at: <YYYY-MM-DD HH:mm with UTC offset>
+```
+
+Write one `preview` line for each app when the PR body has several preview URLs. Omit the `preview` line when the PR has no preview. Add no other text. Per-AC results, screenshot gaps, intercepted coverage and pending checks belong in the report.
 
 Read back the comment on the same issue under the active Jira/cache rules. Confirm the results, visibility and exact URL. Record the comment ID. Inspect uncertain writes before retrying. Report AC coverage, GCS publication and Jira readback separately.
