@@ -1,6 +1,6 @@
 # AC self-verification
 
-Staff coordinates the verification worker and a separate Jira worker. Use [model routing](model-routing.md#workflow-roles) and [subagent routing](subagent-routing.md) for assignments.
+Staff coordinates the verification worker and a separate Jira worker. Use `models.ac_verification` from [Staff config](staff-config.md), for verification, report preparation and GCS upload. Use [subagent routing](subagent-routing.md) for assignments.
 
 ## 1. Resolve the verification scope
 

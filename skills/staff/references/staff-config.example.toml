@@ -21,33 +21,41 @@ team = ""
 label = ""
 sprint = ""
 
-# Model routing. See skills/staff/references/model-routing.md.
-# A route is one agent, model and reasoning effort. Quote route names that contain dots.
-[models.routes]
-"gpt-6-luna-extra-high" = { agent = "codex", model = "gpt-6-luna", effort = "xhigh" }
-"gpt-6-luna-high" = { agent = "codex", model = "gpt-6-luna", effort = "high" }
-"gpt-6.1-sol-medium" = { agent = "codex", model = "gpt-6.1-sol", effort = "medium" }
-"gpt-6.1-sol-high" = { agent = "codex", model = "gpt-6.1-sol", effort = "high" }
-"gpt-6.2-sol-medium" = { agent = "codex", model = "gpt-6.2-sol", effort = "medium" }
-"claude-opus-5.5-high" = { agent = "claude", model = "claude-opus-5-5", effort = "high" }
-"claude-opus-5.5-med" = { agent = "claude", model = "claude-opus-5-5", effort = "medium" }
+# Models for delegated workers. Skills name the key they use.
+# A route is { agent = "codex" or "claude", model = <model ID>, effort = <reasoning effort> }.
+# A list of routes is a pool.
+[models]
+default_code = { agent = "codex", model = "gpt-6-luna", effort = "xhigh" }
+explorer = { agent = "codex", model = "gpt-6.2-sol", effort = "medium" }
+synthesizer = { agent = "claude", model = "claude-opus-5-5", effort = "high" }
+jira_story_planner = { agent = "claude", model = "claude-opus-5-5", effort = "high" }
+jira_story_plan_reviewer = { agent = "codex", model = "gpt-6.2-sol", effort = "medium" }
+code_simplifier = { agent = "codex", model = "gpt-6.2-sol", effort = "medium" }
+code_reviewers = [
+  { agent = "claude", model = "claude-opus-5-5", effort = "medium" },
+  { agent = "codex", model = "gpt-6.2-sol", effort = "medium" },
+]
+ac_verification = { agent = "codex", model = "gpt-6-luna", effort = "xhigh" }
+architect_candidates = [
+  { agent = "codex", model = "gpt-6.2-sol", effort = "medium" },
+  { agent = "claude", model = "claude-opus-5-5", effort = "high" },
+]
+arena_runners = [
+  { agent = "claude", model = "claude-sonnet-5-5", effort = "xhigh" },
+  { agent = "codex", model = "gpt-6.2-sol", effort = "medium" },
+  { agent = "claude", model = "claude-opus-5-5", effort = "high" },
+]
+arena_cross_judges = [
+  { agent = "claude", model = "claude-sonnet-5-5", effort = "xhigh" },
+  { agent = "codex", model = "gpt-6.2-sol", effort = "medium" },
+  { agent = "claude", model = "claude-opus-5-5", effort = "high" },
+]
 
-# Each role names one route, or a list of routes for a pool.
-[models.roles]
-default_code = "gpt-6-luna-extra-high"
-exploration_review = "gpt-6.1-sol-medium"
-how_explorer = "gpt-6.1-sol-medium"
-why_investigator = "gpt-6.1-sol-medium"
-how_explainer = "claude-opus-5.5-med"
-why_synthesizer = "claude-opus-5.5-med"
-jira_story_planner = "claude-opus-5.5-high"
-jira_story_plan_reviewer = "gpt-6.2-sol-medium"
-recall_history_worker = "gpt-6.1-sol-medium"
-comment_sicko = "gpt-6.1-sol-medium"
-simplify_reviewer = "gpt-6.1-sol-medium"
-architect_candidates = ["gpt-6.1-sol-high", "claude-opus-5.5-high"]
-interrogate_reviewer_a = "gpt-6.1-sol-high"
-interrogate_reviewer_b = "claude-opus-5.5-high"
-arena_runners = ["claude-opus-5.5-med", "gpt-6.1-sol-high", "claude-opus-5.5-high"]
-arena_cross_judges = ["claude-opus-5.5-med", "gpt-6.1-sol-high", "claude-opus-5.5-high"]
-ac_verification = "gpt-6-luna-high"
+# ss-code-review's cross-model peer. Each key is a peer route, not a role.
+# grok-cursor and composer take no effort: the model ID sets it.
+[models.cross_model_review]
+codex = { model = "gpt-5.6-luna", effort = "xhigh" }
+claude = { model = "claude-opus-5", effort = "high" }
+grok-cli = { model = "grok-4.6", effort = "high" }
+grok-cursor = { model = "cursor-grok-4.6-high" }
+composer = { model = "composer-2.5-fast" }

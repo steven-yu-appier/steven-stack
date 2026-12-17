@@ -83,7 +83,7 @@ Launch all matching investigators before waiting for any investigator. Don't ask
 
 Subagent config (each):
 
-- Read [Model routing](../staff/references/model-routing.md#workflow-roles) for the why investigator role.
+- Use `models.explorer` from [Staff config](../staff/references/staff-config.md).
 - Give each investigator access to its assigned MCP, and instruct it not to modify files or external state.
 
 Each investigator gets:
@@ -127,7 +127,7 @@ If your scope assessment suggests a single-commit trivial target where the PR de
 
 Launch one synthesizer:
 
-- Read [Model routing](../staff/references/model-routing.md#workflow-roles) for the why synthesizer role.
+- Use `models.synthesizer` from [Staff config](../staff/references/staff-config.md).
 - Give the synthesizer access to the MCPs needed to verify citations, and instruct it not to modify files or external state.
 
 The synthesizer gets:

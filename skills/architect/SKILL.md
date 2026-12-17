@@ -30,8 +30,8 @@ Skip Phase A only when the work is greenfield with no surrounding system to inte
 
 Run the **arena** skill with the design-sketch task and the Phase A grounding artifacts. Pass `references/runner-prompt.md` as each runner's prompt. Each candidate produces a design package shaped per `references/rationale-template.md`.
 
-Read [Model routing](../staff/references/model-routing.md#workflow-roles) and
-pass its architect candidate pool to arena.
+Pass `models.architect_candidates` from [Staff config](../staff/references/staff-config.md),
+to arena as the candidate pool.
 
 Require at least two structurally distinct candidates before synthesis, per **exhaust-the-design-space**. Variations within one design do not count.
 

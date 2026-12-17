@@ -14,7 +14,7 @@ catalogs at `.agents/plugins/marketplace.json` (Codex) and
 
 ### Configure your accounts
 
-Copy the [Staff config template](skills/staff/references/staff-config.example.toml) to `~/.config/steven-stack/staff-config.toml` and fill in your Git identity, GitHub and Jira accounts, team contacts and ticket defaults. Change `[models.routes]` and `[models.roles]` there to pick the model and reasoning effort of each delegated role. Codex and Claude Code use the same file. See [Staff config](skills/staff/references/staff-config.md) for field usage.
+Copy the [Staff config template](skills/staff/references/staff-config.example.toml) to `~/.config/steven-stack/staff-config.toml` and fill in your Git identity, GitHub and Jira accounts, team contacts and ticket defaults. Change `[models]` there to pick the agent, model and reasoning effort of each delegated role. Codex and Claude Code use the same file. See [Staff config](skills/staff/references/staff-config.md) for field usage.
 
 ### Install in Codex Desktop
 
@@ -255,8 +255,8 @@ standalone; this integration does not add it to delivery workflows.
 
 Use `$staff Build the plan` to implement a confirmed plan and run task-complete. Use `$staff Verify the task <KEY>` or `$staff Verify the story <KEY>` to verify and publish on that issue. Both workflows use
 [AC self-verification](skills/staff/references/ac-self-verification.md).
-[Model routing](skills/staff/references/model-routing.md) owns the exclusive
-self-verification route, including report preparation and upload.
+The `models.ac_verification` setting in Staff config picks the self-verification
+model, including report preparation and upload.
 A separate verifier uses **verify-this** for AC claims and the applicable
 control skill to exercise the actual application. When a backend API is unreachable
 or outdated, **control-ui** uses scoped response interception on the real app;

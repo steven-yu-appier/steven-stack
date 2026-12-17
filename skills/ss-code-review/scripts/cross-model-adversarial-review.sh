@@ -75,21 +75,48 @@ case "$TRANSIENT_RETRY_DELAY_SECS" in ''|*[!0-9]*) skip "transient retry delay m
 [ "$TRANSIENT_RETRY_DELAY_SECS" -le 60 ] || skip "transient retry delay must be an integer from 0 to 60; skipping"
 
 # --- model + reasoning per provider ----------------------------------------
-# ONE editorial model/reasoning mapping per provider. Concrete IDs are the CURRENT
-# instance of the tier principle and the single maintenance point when families change.
+# Each route's model and effort come from [models.cross_model_review] in the
+# Staff config (~/.config/steven-stack/staff-config.toml, or
+# STEVEN_STACK_STAFF_CONFIG), then from the Staff config template in this plugin.
+# This script names no model. A route with no configured model fails closed.
 # A checkout may override the model (CROSS_MODEL_MODEL_OVERRIDE_TARGET +
 # CROSS_MODEL_MODEL_OVERRIDE, same target/family only) and the reasoning effort
 # (CROSS_MODEL_EFFORT_OVERRIDE, validated per route); both fail closed.
-# Upstream shared routing constants retained for compatibility.
-# codex: luna/xhigh is the benchmarked pick on API dollars (~0.30x sol-medium, tied
-# detection, slower tail) -- docs/solutions/skill-design/benchmark-review-peer-model-and-reasoning-tier.md
-M_CODEX="gpt-5.6-luna"         # codex CLI            (-c model_reasoning_effort="xhigh")
-M_CLAUDE="claude-opus-5"       # claude CLI, Opus 5   (--effort high)
-M_GROK="grok-4.6"              # grok CLI             (--effort high)
-M_GROK_CURSOR="cursor-grok-4.6-high"  # fixed cursor-agent Grok route (current id)
-M_COMPOSER="composer-2.5-fast" # cursor-agent composer (no high tier; -fast is the ceiling)
+STAFF_CONFIG="${STEVEN_STACK_STAFF_CONFIG:-${HOME:-}/.config/steven-stack/staff-config.toml}"
+STAFF_CONFIG_TEMPLATE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../staff/references" 2>/dev/null && pwd)/staff-config.example.toml"
 
-route_effort() {   # <route> -> requested effort: the override where the route takes one, else editorial
+config_route_value() {   # <route> <field> -> the Staff config value, else the template's, else empty
+  local py="${PY_BIN:-}"
+  [ -n "$py" ] || py="$(command -v python3 2>/dev/null || command -v python 2>/dev/null)"
+  [ -n "$py" ] || return 0
+  "$py" -I -c '
+import sys
+try:
+    import tomllib
+except ImportError:
+    sys.exit(0)
+route, field = sys.argv[1], sys.argv[2]
+for path in sys.argv[3:]:
+    try:
+        with open(path, "rb") as f:
+            value = tomllib.load(f).get("models", {}).get("cross_model_review", {}).get(route, {}).get(field)
+    except (OSError, tomllib.TOMLDecodeError, AttributeError):
+        continue
+    if isinstance(value, str) and value:
+        print(value, end="")
+        break
+' "$1" "$2" "$STAFF_CONFIG" "$STAFF_CONFIG_TEMPLATE" 2>/dev/null
+}
+
+route_model_configured() {   # <route> -> 0 when the route has a model and, where it takes one, an effort
+  case "$1" in
+    cursor|opencode) return 0 ;;
+    codex|claude|grok-cli) [ -n "$(route_model "$1")" ] && [ -n "$(route_effort "$1")" ] ;;
+    *) [ -n "$(route_model "$1")" ] ;;
+  esac
+}
+
+route_effort() {   # <route> -> requested effort: the override where the route takes one, else the Staff config
   if [ -n "${CROSS_MODEL_EFFORT_OVERRIDE:-}" ]; then
     case "$1" in
       codex|claude|grok-cli) printf '%s' "$CROSS_MODEL_EFFORT_OVERRIDE"; return 0 ;;
@@ -101,8 +128,7 @@ route_effort() {   # <route> -> requested effort: the override where the route t
     esac
   fi
   case "$1" in
-    codex) printf 'xhigh' ;;
-    claude|grok-cli) printf 'high' ;;
+    codex|claude|grok-cli) config_route_value "$1" effort ;;
     grok-cursor) printf 'model-implied-high' ;;
     composer) printf 'fast' ;;
     cursor) printf 'unverified' ;;
@@ -137,7 +163,7 @@ expected_model_prefix() {   # <requested-alias-or-id> -> expected served-id fami
   esac
 }
 
-route_model() {   # <route> -> the M_* constant that route requests
+route_model() {   # <route> -> the model that route requests
   local target
   target="$(route_target "$1")"
   if [ -n "${CROSS_MODEL_MODEL_OVERRIDE:-}" ] &&
@@ -147,12 +173,8 @@ route_model() {   # <route> -> the M_* constant that route requests
     return 0
   fi
   case "$1" in
-    codex)       printf '%s' "$M_CODEX" ;;
-    claude)      printf '%s' "$M_CLAUDE" ;;
-    grok-cli)    printf '%s' "$M_GROK" ;;
-    grok-cursor) printf '%s' "$M_GROK_CURSOR" ;;
+    codex|claude|grok-cli|grok-cursor|composer) config_route_value "$1" model ;;
     cursor)      printf 'auto' ;;
-    composer)    printf '%s' "$M_COMPOSER" ;;
     opencode)    printf 'auto' ;;
   esac
 }
@@ -356,6 +378,7 @@ if [ "${1:-}" = "--emit-adapter" ]; then
   validate_effort_override "$route" 2>/dev/null || { echo "effort override '${CROSS_MODEL_EFFORT_OVERRIDE:-}' not compatible with route '$route'" >&2; exit 2; }
   adapter_argv "$route" >/dev/null 2>&1 || { echo "unknown route '$route' (want codex|claude|grok-cli|grok-cursor|cursor|composer|opencode)" >&2; exit 2; }
   validate_turn_limit "$route" || { echo "peer max turns must be a positive integer" >&2; exit 2; }
+  route_model_configured "$route" || { echo "no model or effort for route '$route' in [models.cross_model_review] of the Staff config or its template" >&2; exit 2; }
   adapter_argv "$route" | tr '\0' ' '; echo
   exit 0
 fi
@@ -1162,6 +1185,7 @@ run_provider() {
   fi
   validate_model_override "$primary" || { log "model override '${CROSS_MODEL_MODEL_OVERRIDE:-}' not compatible with route '$primary'; skipping"; rm -f "$OUT"; return 0; }
   validate_effort_override "$primary" || { log "effort override '${CROSS_MODEL_EFFORT_OVERRIDE:-}' not compatible with route '$primary'; skipping"; rm -f "$OUT"; return 0; }
+  route_model_configured "$primary" || { log "no model or effort for route '$primary' in [models.cross_model_review] of the Staff config or its template; skipping"; rm -f "$OUT"; return 0; }
   ACTUAL_ROUTE="$primary"
   provider_budget="$(route_hard_budget "$primary")"
   case "$provider_budget" in

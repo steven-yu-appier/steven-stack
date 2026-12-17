@@ -35,9 +35,8 @@ Write one clear paragraph. If you're unsure about the intent, ask the user befor
 
 ## Step 3, Spawn reviewers
 
-Read [Model routing](../staff/references/model-routing.md#workflow-roles) for
-interrogate's Reviewer A and Reviewer B roles. Launch both reviewers before
-waiting for either reviewer.
+Launch one reviewer for each route in `models.code_reviewers` from
+[Staff config](../staff/references/staff-config.md). Launch all reviewers before waiting for any of them.
 
 For each reviewer:
 - Make the subagent read-only.

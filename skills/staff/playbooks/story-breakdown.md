@@ -3,8 +3,8 @@
 Use to clarify a Jira Story, plan its engineering tasks, or review its plan. Apply
 [Staff's planning scope](../SKILL.md#autonomy) to every workflow call.
 
-Resolve both roles in [Model routing](../references/model-routing.md#workflow-roles)
-and dispatch them through [Subagent routing](../references/subagent-routing.md).
+Use `models.jira_story_planner` for the planner and `models.jira_story_plan_reviewer` for the reviewer from [Staff config](../references/staff-config.md).
+Dispatch them through [Subagent routing](../references/subagent-routing.md).
 
 1. Have the Jira Story planner run
    [jira-dev-task-from-story](../../jira-dev-task-from-story/SKILL.md) with

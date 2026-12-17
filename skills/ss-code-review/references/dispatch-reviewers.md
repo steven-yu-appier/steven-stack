@@ -27,9 +27,13 @@ When Stage 3c selected the lite roster, the fast pass still runs.
 
 #### Model tiering
 
-Before assigning reviewer models, read
-[Model routing](../../staff/references/model-routing.md#local-code-review-tiers).
-It owns session inheritance, reviewer tiers and supported host fallbacks.
+The orchestrator, `correctness-reviewer`, `security-reviewer` and
+`adversarial-reviewer` inherit the session model without an override. Other
+personas and bundled local prompt assets use the route in
+`models.code_reviewers` from [Staff config](../../staff/references/staff-config.md)
+whose `agent` matches the host. When no route matches, or the native dispatch
+primitive cannot select a model, inherit the session model. Task wording alone
+cannot change the serving model.
 
 #### Run ID
 
@@ -43,7 +47,7 @@ Omit the `mode` parameter when dispatching sub-agents so the user's configured p
 
 **Resolve `<root>` in any prompt asset before it leaves this stage.** A subagent never runs the artifact-root block, so a `<root>` placeholder still in the text it receives is a literal path it will search and find nothing at. Whenever you read a prompt asset here — by any of the dispatch routes below — substitute the artifact root this run resolved into every `<root>` it contains.
 
-Record each reviewer's resolved model selection from Model routing in the
+Record each reviewer's resolved model selection from **Model tiering** in the
 internal working list, then apply it on every native subagent call. Keep those
 labels out of the user-facing announce. An intended tier in a prompt is not a
 dispatch override.

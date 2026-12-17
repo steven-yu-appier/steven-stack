@@ -1,6 +1,6 @@
 # Subagent routing
 
-Use this contract whenever a skill delegates work. The workflow chooses the role and whether delegation is required. [Model routing](model-routing.md) defines prescribed model routes. This file chooses the control method. Explicit independence or model-diversity gates remain required.
+Use this contract whenever a skill delegates work. The workflow chooses the role and whether delegation is required. [Staff config](staff-config.md#models) names each role's model. This file chooses the control method. Explicit independence or model-diversity gates remain required.
 
 ## Contents
 
@@ -14,16 +14,22 @@ Use this contract whenever a skill delegates work. The workflow chooses the role
 
 ## Select a control method
 
-1. Check the actual tool schema and host policy before planning a fan-out. Apply the fallback in [Model routing](model-routing.md) before checking whether an authorized Orca worker or native subagent supports the resolved route, access mode and working directory. For supervised Orca work, follow the installed orchestration skill for worker launch and result collection. A skill does not override host restrictions on spawning or model selection.
+1. Check the actual tool schema and host policy before planning a fan-out. Apply the fallback in **Model routes** before checking whether an authorized Orca worker or native subagent supports the resolved route, access mode and working directory. For supervised Orca work, follow the installed orchestration skill for worker launch and result collection. A skill does not override host restrictions on spawning or model selection.
 2. Otherwise, follow **Handle unavailable routes**. Do not silently substitute a model or claim that an independent worker ran.
 
 The host decides its own native tool syntax. `Task`, `Agent`, and similar names are examples of host APIs, not portable instructions.
 
 ## Model routes
 
-When a workflow prescribes a model route, resolve its model and reasoning effort
-in [Model routing](model-routing.md). This file owns launch,
-access control and result collection.
+When a workflow prescribes a model route, read it from
+[Staff config](staff-config.md#models). This file owns launch, access control
+and result collection.
+
+Pass the model and effort as separate native tool parameters. For CLI launches,
+Codex takes `-m <model> -c model_reasoning_effort="<effort>"`. Claude takes
+`--model <model> --effort <effort>`. Check that the host supports the route
+before launch. If the host cannot run it, use the current chat's default model,
+omit the unsupported overrides and report the fallback.
 
 ## Enforce access
 
