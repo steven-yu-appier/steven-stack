@@ -14,7 +14,7 @@ catalogs at `.agents/plugins/marketplace.json` (Codex) and
 
 ### Configure your accounts
 
-Copy the [Staff config template](skills/staff/references/staff-config.example.toml) to `~/.config/steven-stack/staff-config.toml` and fill in your Git identity, GitHub and Jira accounts, team contacts and ticket defaults. Codex and Claude Code use the same file. See [Staff config](skills/staff/references/staff-config.md) for field usage.
+Copy the [Staff config template](skills/staff/references/staff-config.example.toml) to `~/.config/steven-stack/staff-config.toml` and fill in your Git identity, GitHub and Jira accounts, team contacts and ticket defaults. Change `[models.routes]` and `[models.roles]` there to pick the model and reasoning effort of each delegated role. Codex and Claude Code use the same file. See [Staff config](skills/staff/references/staff-config.md) for field usage.
 
 ### Install in Codex Desktop
 

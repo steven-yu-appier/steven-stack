@@ -9,15 +9,14 @@ levels or model pools. Resolve the route here, then apply
 
 ## Routes
 
-| Route | Agent kind | Model | Reasoning effort |
-| --- | --- | --- | --- |
-| `gpt-6-luna-extra-high` | codex | `gpt-6-luna` | `xhigh` |
-| `gpt-6-luna-high` | codex | `gpt-6-luna` | `high` |
-| `gpt-6.1-sol-medium` | codex | `gpt-6.1-sol` | `medium` |
-| `gpt-6.1-sol-high` | codex | `gpt-6.1-sol` | `high` |
-| `gpt-6.2-sol-medium` | codex | `gpt-6.2-sol` | `medium` |
-| `claude-opus-5.5-high` | claude | `claude-opus-5-5` | `high` |
-| `claude-opus-5.5-med` | claude | `claude-opus-5-5` | `medium` |
+The `[models.routes]` table in `~/.config/steven-stack/staff-config.toml` defines
+each route. A route has an `agent` kind (`codex` or `claude`), a `model` ID and a
+reasoning `effort`. Read the file before each launch, because the owner can change
+it at any time. When the file, the `[models]` table, a role or a route is missing,
+use the same key in the [template](staff-config.example.toml), and report that
+the default applied. Look up each route name in the user's `[models.routes]`
+first, then in the template. The workflow that names a pool decides how many of
+its routes run.
 
 Use the model and effort as separate native tool parameters. For CLI arguments,
 Codex uses `-m <model> -c model_reasoning_effort="<effort>"`; Claude uses
@@ -25,22 +24,27 @@ Codex uses `-m <model> -c model_reasoning_effort="<effort>"`; Claude uses
 
 ## Workflow roles
 
-| Workflow / role | Route or pool |
+Each key of `[models.roles]` names one route, or a list of routes for a pool.
+
+| Workflow / role | Config key |
 | --- | --- |
-| Default code work | `gpt-6-luna-extra-high` |
-| Exploration, general code review | `gpt-6.1-sol-medium` |
-| how explorers; why investigators | `gpt-6.1-sol-medium` |
-| how explainer; why synthesizer | `claude-opus-5.5-med` |
-| Jira Story planner | `claude-opus-5.5-high` |
-| Jira Story plan reviewer | `gpt-6.2-sol-medium` |
-| recall history workers | `gpt-6.1-sol-medium` |
-| no-comments Comment Sicko | `gpt-6.1-sol-medium` |
-| ss-simplify-code reuse and efficiency reviewers | `gpt-6.1-sol-medium` |
-| architect candidate pool | `gpt-6.1-sol-high`, `claude-opus-5.5-high` |
-| interrogate Reviewer A | `gpt-6.1-sol-high` |
-| interrogate Reviewer B | `claude-opus-5.5-high` |
-| arena default runners and cross-judge pool | `claude-opus-5.5-med`, `gpt-6.1-sol-high`, `claude-opus-5.5-high` |
-| AC self-verification and report work | `gpt-6-luna-high` |
+| Default code work | `default_code` |
+| Exploration, general code review | `exploration_review` |
+| how explorers | `how_explorer` |
+| why investigators | `why_investigator` |
+| how explainer | `how_explainer` |
+| why synthesizer | `why_synthesizer` |
+| Jira Story planner | `jira_story_planner` |
+| Jira Story plan reviewer | `jira_story_plan_reviewer` |
+| recall history workers | `recall_history_worker` |
+| no-comments Comment Sicko | `comment_sicko` |
+| ss-simplify-code reuse and efficiency reviewers | `simplify_reviewer` |
+| architect candidate pool | `architect_candidates` |
+| interrogate Reviewer A | `interrogate_reviewer_a` |
+| interrogate Reviewer B | `interrogate_reviewer_b` |
+| arena default runners | `arena_runners` |
+| arena cross-judge pool | `arena_cross_judges` |
+| AC self-verification and report work | `ac_verification` |
 
 AC self-verification's route covers verification, report preparation and GCS
 upload.
