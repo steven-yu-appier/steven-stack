@@ -40,7 +40,7 @@ Render the report with **control-ui**. Check every AC's observations, verdict, c
 
 ## 4. Upload the report to GCS
 
-Check `upload-deletable-files --help` and `--status`. Upload only the report directory to a fresh `<ticket>/<run-id>/`. Record the GCS object path, browser URL, local SHA-256 and upload time. Download the object with `gcloud storage cp` and compare its bytes. Open the URL in an authorized signed-in browser and verify the report and embedded images load.
+Use the bundled uploader: `upload="$STAFF_SKILL_DIR/scripts/upload-deletable-files.sh"`, where `STAFF_SKILL_DIR` is the installed Staff skill directory. Run `bash "$upload" --help` and `bash "$upload" --status`. Upload only the report directory to a fresh `<ticket>/<run-id>/`. Record the GCS object path, browser URL, local SHA-256 and upload time. Download the object with `gcloud storage cp` and compare its bytes. Open the URL in an authorized signed-in browser and verify the report and embedded images load.
 
 Keep upload integrity and browser readability pending until each check succeeds. If tools or access are unavailable, retain the local report and give the setup steps. Publication failure preserves the AC verdicts. Inspect an uncertain upload before retrying and reuse a confirmed object for Jira retries.
 
@@ -61,4 +61,4 @@ Update only the verification section. Preserve unrelated content, attachments an
 
 Write one `preview` line for each app when the PR body has several preview URLs. Omit the `preview` line when the PR has no preview. Add no other text. Per-AC results, screenshot gaps, intercepted coverage and pending checks belong in the report.
 
-Read back the comment on the same issue under the active Jira/cache rules. Confirm the results, visibility and exact URL. Record the comment ID. Inspect uncertain writes before retrying. Report AC coverage, GCS publication and Jira readback separately.
+Read back the comment by issue key and comment ID under [Single-comment reads](../../using-jira/references/jira-cli.md#single-comment-reads). Confirm the results, visibility and exact URL. Record the comment ID. Inspect uncertain writes before retrying. Report AC coverage, GCS publication and Jira readback separately.

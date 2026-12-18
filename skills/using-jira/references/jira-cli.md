@@ -60,14 +60,18 @@ or Jira REST API before replacement. If one tool omits the structure needed for
 preservation, use the other. Leave only the dependent update pending if neither
 can provide it. A planning snapshot is not the current body for an edit.
 
-Before updating a comment, obtain its ID, author, and revision metadata:
+## Single-comment reads
 
-```sh
-acli jira workitem comment list --key "$KEY" --paginate --json
-```
+With a known comment ID, read only that comment through Jira REST API:
+`GET /rest/api/3/issue/$KEY/comment/$COMMENT_ID`. One response returns the ADF body,
+author, timestamps, and visibility. Use it to read an existing comment before an
+update, and to read back after an update or after a create that returned an ID.
+List comments with `acli jira workitem comment list --key "$KEY" --paginate --json`
+only when the ID is unknown and you must locate the comment. Comment reads and
+readback never refresh the jarkdown snapshot.
 
-Read the current body and metadata through acli or REST API. If the revision
-changed since drafting, fetch the current body and reconcile the edit before
+Before updating a comment, read its current body and metadata this way. If the
+revision changed since drafting, reconcile the edit with the current body before
 writing. Preserve the comment's visibility. Text approval does not authorize moving, converting,
 removing, or replacing existing media.
 
@@ -76,7 +80,7 @@ removing, or replacing existing media.
 | Operation                              | Readback                                                                                                                  |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Metadata change                        | Verify only the changed fields through acli or REST API.                                                                              |
-| Description or comment write           | Read back through acli or REST API and verify text, target identity, and requested placement.                             |
+| Description or comment write           | Read back once and verify text, target identity, and requested placement. Read a comment under [Single-comment reads](#single-comment-reads). |
 | Numbered list, styled text, or media write | Verify list type and order, relevant identities, marks, and media in structured content. Markdown alone cannot prove preservation. |
 | Relationship change                    | Verify both endpoints under [Issue linking](issue-linking.md).                                                            |
 | Failed or uncertain write              | Inspect current state before retrying. Reuse successful issue, comment, and attachment IDs.                               |

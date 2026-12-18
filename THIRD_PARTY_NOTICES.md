@@ -39,3 +39,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## GCS deletable-files uploader
+
+`skills/staff/scripts/upload-deletable-files.sh` and its tests in
+`skills/staff/scripts/__tests__/` come from gcs-deletable-upload 0.3.0
+(`github.com/scott-lan-appier/gcs-deletable-upload`), used with the
+author's permission. Only the bash script and its tests are included; the Go
+launcher, uv package and release builds are not. Local changes skip `data:`
+references in `index.html` before path parsing, which keeps uploads of reports
+with embedded images from stalling under bash 3.2, and add a regression test.

@@ -269,7 +269,7 @@ Only bug fixes need Before and After screenshots. Each round publishes one
 complete report for the current revision, covering every AC including
 requirements the owner added in the conversation. Each round asks the owner at
 most one question: 「這輪需要執行驗證嗎？」
-Staff uploads it using `upload-deletable-files`, then **using-jira**
+Staff uploads it with its bundled `upload-deletable-files.sh`, then **using-jira**
 creates or updates the dedicated verification comment on the target issue. The
 comment lists only the PASS/FAIL/BLOCK counts, report link, preview link, PR
 with branch and short commit hash, and update time. Staff then reads it back. Verification leaves the issue
@@ -278,7 +278,7 @@ with a documented lifecycle of about 30 days.
 This is the engineer's record, not QA acceptance.
 
 The uploader requires Google Cloud CLI, a configured account and bucket permissions.
-Run `upload-deletable-files --help` and `--status` before publishing. Missing tools
+Run `skills/staff/scripts/upload-deletable-files.sh --help` and `--status` before publishing. Missing tools
 or failed authentication leave publication pending with setup steps; local-only
 work keeps its report without uploading. Separately requested Jira attachments
 still use [REST API uploads](skills/using-jira/references/jira-attachments.md).
