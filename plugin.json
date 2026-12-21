@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "steven-stack",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Steven's engineering workflows and reusable skills"
 }

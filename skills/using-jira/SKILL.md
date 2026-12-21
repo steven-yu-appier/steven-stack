@@ -26,8 +26,10 @@ pending and report the missing capability. Do not substitute a parent-run operat
 
 Resolve the target, requested operation, and prior approvals. A reference ticket
 is a source, not a write target. Draft and review requests make no Jira writes.
-An explicit create, update, post, or upload request authorizes that operation;
-execute fully specified or previously approved changes without asking again.
+An explicit create, update, post, or upload request authorizes that operation.
+Two writes also need an approved draft: creating an issue, and posting a comment
+that asks questions. Show the complete draft and write only after the owner
+approves that draft. Show it again if it changes after approval. Execute other fully specified or previously approved changes without asking again.
 Ask only about unresolved choices that affect the target, meaning, or scope,
 while preparing the parts already clear.
 
@@ -35,16 +37,16 @@ while preparing the parts already clear.
 
 Read only the references needed for the request. Combine operations only when requested.
 
-| Request | Route |
-| --- | --- |
-| Clarify a Story or break it into tasks | Use **jira-dev-task-from-story** before publication-ready task drafting. |
+| Request                                                     | Route                                                                                                                                                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clarify a Story or break it into tasks                      | Use **jira-dev-task-from-story** before publication-ready task drafting.                                                                                    |
 | Draft or publish AC verification results, including retries | Read [AC self-verification](../staff/references/ac-self-verification.md) for the verification comment on the named issue. Use the confirmed GCS report URL. |
-| Create an engineering task | [Task description](references/task-description.md) for numbered functional AC. |
-| Create a Story, survey, or other ticket type | [Ticket formats](references/ticket-formats.md). |
-| Revise numbered AC | [Dated updates](references/dated-updates.md). |
-| Change fields, descriptions, or other comments | [Jira commands](references/jira-cli.md). Keep the change within the named fields or body. |
-| Upload or reference a file | [Attachment commands](references/jira-attachments.md). Upload-only requests stop after attachment readback. |
-| Add a relationship or hierarchy | [Relationship commands](references/issue-linking.md). |
+| Create an engineering task                                  | [Task description](references/task-description.md) for numbered functional AC.                                                                              |
+| Create a Story, survey, or other ticket type                | [Ticket formats](references/ticket-formats.md).                                                                                                             |
+| Revise numbered AC                                          | [Dated updates](references/dated-updates.md).                                                                                                               |
+| Change fields, descriptions, or other comments              | [Jira commands](references/jira-cli.md). Keep the change within the named fields or body.                                                                   |
+| Upload or reference a file                                  | [Attachment commands](references/jira-attachments.md). Upload-only requests stop after attachment readback.                                                 |
+| Add a relationship or hierarchy                             | [Relationship commands](references/issue-linking.md).                                                                                                       |
 
 The AC self-verification route takes precedence over generic comment and file-link
 routes, including standalone publication with no implementation request. Reuse
