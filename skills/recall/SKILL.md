@@ -1,7 +1,6 @@
 ---
 name: recall
 description: Reconstructs recent working context from chat history and shared records. Use for recall requests, a current-state brief, or resuming work across several chats.
-disable-model-invocation: true
 ---
 
 # Recall

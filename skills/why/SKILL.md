@@ -1,7 +1,6 @@
 ---
 name: why
 description: Investigates design rationale, past decisions, regressions, postmortems, and evidence behind thresholds. Use for why questions about code. Use how for runtime behavior.
-disable-model-invocation: true
 ---
 
 # Why

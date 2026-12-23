@@ -1,7 +1,6 @@
 ---
 name: wassup
 description: Summarizes the staff-config Jira user's active-sprint Tasks, and the PM Stories that involve them, as a short status table with next steps.
-disable-model-invocation: true
 ---
 
 # Wassup

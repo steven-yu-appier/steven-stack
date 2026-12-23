@@ -1,7 +1,6 @@
 ---
 name: how
 description: Explains subsystem architecture, runtime flow, and code ownership. Use for how questions, code walkthroughs, or deciding which package or layer owns a change. Use why for motivation.
-disable-model-invocation: true
 ---
 
 # How
