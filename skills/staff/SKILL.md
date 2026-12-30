@@ -1,7 +1,6 @@
 ---
 name: staff
 description: Routes an engineering task through the relevant playbook and principles, delegates when needed, and applies the reply standards.
-disable-model-invocation: true
 ---
 
 ## Non-negotiables

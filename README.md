@@ -162,7 +162,7 @@ the context window until a task needs them.
 | Invoked by                             | Skills                                                                                                                                                                                         |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | You or another skill only              | Every skill not listed in the next row                                                                                                                                                         |
-| Also chosen automatically by the model | `unslop`, `deslop`, `technical-writing`, `skill-audit`, `jira-dev-task-from-story`, `using-jira`, `post-pending-review-comments`, `pr-author-context-comments`, `test-audit`, `ss-code-review`, `ss-simplify-code`, `wassup`, `recall`, `why`, `how` |
+| Also chosen automatically by the model | `unslop`, `deslop`, `technical-writing`, `skill-audit`, `jira-dev-task-from-story`, `using-jira`, `post-pending-review-comments`, `pr-author-context-comments`, `test-audit`, `ss-code-review`, `ss-simplify-code`, `wassup`, `recall`, `why`, `how`, `staff`, `bro`, `tdd`, `typescript-best-practices`, `interrogate` |
 
 ## Skills
 

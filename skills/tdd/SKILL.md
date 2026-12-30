@@ -1,7 +1,6 @@
 ---
 name: tdd
 description: "Guides failing-test-first bug fixes when the user requests TDD or a regression test, or when a bug has an obvious cheap local test target. Use alternative verification when the test path is unclear, expensive, or integration-heavy."
-disable-model-invocation: true
 ---
 
 # TDD bug fix
