@@ -1,6 +1,6 @@
 ---
 name: wassup
-description: Summarizes the staff-config Jira user's active-sprint Tasks, and the PM Stories that involve them, as a short status table with next steps.
+description: Summarizes the staff-config Jira user's active-sprint Tasks, and the PM Stories that involve them (including grooming-sprint Stories that are assigned to the user, hold their Tasks, or mention them), as a short status table with next steps.
 ---
 
 # Wassup
@@ -27,6 +27,7 @@ The script returns JSON:
 - `source` says why the row exists:
   - `my_task`: the owner has an issue in the active sprint.
   - `pm_story`: an open Story in the active sprint assigned to a `jira.team.pm` person. It has a Task assigned to the owner in any sprint, or it @mentions the owner.
+  - `groom_story`: an open Story in the grooming sprint, `jira.ticket_defaults.sprint` on the same board. It is assigned to the owner, or it is assigned to a `jira.team.pm` person and has a Task assigned to the owner in any sprint or @mentions the owner. `groom_sprint` names that sprint, or is `null` when the board has no sprint by that name.
 - Each issue has its Jira `url`, `status`, `closed`, `assignee_role`, and `mine`. Open issues, Stories, and the owner's issues also have `updated`, linked `prs` (title contains the key, authored by `github.user`), and `comments.recent[]` with `author`, `role` (`owner`, `pm`, `be`, `qa`, `other`), `created`, `updated`, and `text`.
 - Stories also have `owner_mentions`: whether the description @mentions the owner, and the latest comments that do.
 - `closed[]`: keys of rows whose Story and owner Tasks are all Done or Won't Do.
@@ -41,7 +42,7 @@ For each row, read the Story and all its Tasks together. Comments often carry th
 
 Leave Done items out of the table. Done means Jira's done status category, which includes Won't Do. Rows in `closed` get no row.
 
-Describe the row from the owner's side when the owner still has open work in it. Otherwise describe the whole Story and name who moves next. For example, the owner's Tasks are Done but BE is still building and QA has not tested: status `FE 完成，BE 實作中`, next step `等 BE 完成後 QA 驗收`. A Story that waits only on a release gets a next step like `等 12/15 release`. A `pm_story` row with no owner Task exists because the Story @mentions the owner. Read `story.owner_mentions` for what the mention asks. If the only mention is in the description, describe the whole Story.
+Describe the row from the owner's side when the owner still has open work in it. Otherwise describe the whole Story and name who moves next. For example, the owner's Tasks are Done but BE is still building and QA has not tested: status `FE 完成，BE 實作中`, next step `等 BE 完成後 QA 驗收`. A Story that waits only on a release gets a next step like `等 12/15 release`. A `pm_story` or `groom_story` row with no owner Task, whose Story the owner is not assigned, exists because the Story @mentions the owner. Read `story.owner_mentions` for what the mention asks. If the only mention is in the description, describe the whole Story. A `groom_story` usually waits on grooming, so a row with no owner reply often reads like status `PM 邀請 groom`, next step `讀 Story 準備 groom`.
 
 1. **Order the comment events.** Merge the Story's and Tasks' recent comments by time. A comment whose `updated` is later than `created` was edited. Treat the edit as a new event.
 2. **Find who moves next.**

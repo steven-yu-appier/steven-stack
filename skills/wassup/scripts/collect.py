@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Collect the staff-config Jira user's active-sprint work as JSON, grouped by Story.
 
-Rows come from two sources:
+Rows come from three sources:
 - my_task: the owner's issues in the active sprint, grouped under their Story.
 - pm_story: open Stories in the active sprint assigned to jira.team.pm that have a
   Task assigned to the owner (any sprint) or @mention the owner.
+- groom_story: open Stories in the board's jira.ticket_defaults.sprint (the grooming
+  sprint) assigned to the owner, or assigned to jira.team.pm with a Task assigned to
+  the owner (any sprint) or an @mention of the owner.
 
 Each Story row lists every linked Task, from any sprint and any assignee.
 
@@ -182,7 +185,11 @@ def main():
     domain = auth_email.split("@")[1] if "@" in auth_email else ""
     pm_emails = [n if "@" in n else f"{n}@{domain}" for n in jira.get("team", {}).get("pm", [])]
 
-    sprints = acli_json("board", "list-sprints", "--id", str(args.board), "--state", "active").get("sprints", [])
+    board_sprints = acli_json("board", "list-sprints", "--id", str(args.board),
+                              "--state", "active,future").get("sprints", [])
+    sprints = [s for s in board_sprints if s.get("state") == "active"]
+    groom_name = jira.get("ticket_defaults", {}).get("sprint", "")
+    groom_sprint = next((s for s in board_sprints if groom_name and s.get("name") == groom_name), None)
     if not sprints:
         sys.exit(f"board {args.board} has no active sprint")
     sprint_ids = ",".join(str(s["id"]) for s in sprints)
@@ -193,6 +200,11 @@ def main():
         assignees = ",".join(f'"{e}"' for e in pm_emails)
         pm_stories = search_keys(f"sprint in ({sprint_ids}) AND assignee in ({assignees}) "
                                  "AND issuetype = Story AND statusCategory != Done ORDER BY key")
+    groom_stories = []
+    if groom_sprint:
+        pm_clause = f"assignee in ({assignees}) OR " if pm_emails else ""
+        groom_stories = search_keys(f"sprint = {groom_sprint['id']} AND ({pm_clause}assignee = currentUser()) "
+                                    "AND issuetype = Story AND statusCategory != Done ORDER BY key")
 
     with ThreadPoolExecutor(WORKERS) as pool:
         issues = dict(zip(mine, pool.map(view, mine)))
@@ -227,10 +239,11 @@ def main():
             row["other_stories"] = story_keys[1:]
 
         candidates = [k for k in pm_stories if k not in by_story]
-        missing = [k for k in candidates if k not in issues]
+        groom_candidates = [k for k in groom_stories if k not in by_story and k not in candidates]
+        missing = [k for k in candidates + groom_candidates if k not in issues]
         issues.update(zip(missing, pool.map(view, missing)))
 
-        story_keys = [r["story"] for r in rows if r["story"]] + candidates
+        story_keys = [r["story"] for r in rows if r["story"]] + candidates + groom_candidates
         missing = [k for k in story_keys if k not in issues]
         issues.update(zip(missing, pool.map(view, missing)))
         linked = dict(zip(story_keys, pool.map(linked_task_keys, story_keys)))
@@ -242,9 +255,15 @@ def main():
             assignee = issues[key]["fields"].get("assignee") or {}
             return owner_id is not None and assignee.get("accountId") == owner_id
 
+        def involves_owner(key):
+            return any(owns(k) for k in linked[key]) or (owner_id and mentions_owner(issues[key], owner_id))
+
         for key in candidates:
-            if any(owns(k) for k in linked[key]) or (owner_id and mentions_owner(issues[key], owner_id)):
+            if involves_owner(key):
                 story_row(key, "pm_story")
+        for key in groom_candidates:
+            if owns(key) or involves_owner(key):
+                story_row(key, "groom_story")
         for row in rows:
             if row["story"]:
                 row["tasks"] |= set(linked[row["story"]])
@@ -289,7 +308,8 @@ def main():
             }
         return item
 
-    output = {"board": args.board, "sprints": [s["name"] for s in sprints], "jira_user": jira_user,
+    output = {"board": args.board, "sprints": [s["name"] for s in sprints],
+              "groom_sprint": groom_sprint["name"] if groom_sprint else None, "jira_user": jira_user,
               "active": [], "closed": []}
     for row in rows:
         entry = {

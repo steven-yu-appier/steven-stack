@@ -6,11 +6,11 @@ agent skills.
 ## Install
 
 This repository packages its skills as the `steven-stack` plugin for both
-Codex Desktop and Claude Code. It includes `plugin.json` and
-`.codex-plugin/plugin.json` (Codex manifests), `.claude-plugin/plugin.json`
-(Claude Code manifest), the workflows under `skills/`, and local marketplace
-catalogs at `.agents/plugins/marketplace.json` (Codex) and
-`.claude-plugin/marketplace.json` (Claude Code). No MCP server is bundled.
+Codex Desktop and Claude Code. Codex reads the manifests `plugin.json` and
+`.codex-plugin/plugin.json`, and the local marketplace catalog
+`.agents/plugins/marketplace.json`. Claude Code reads the manifest
+`.claude-plugin/plugin.json` and the catalog `.claude-plugin/marketplace.json`.
+The skills live under `skills/`. The plugin bundles no MCP server.
 
 ### Configure your accounts
 
@@ -71,22 +71,21 @@ claude plugin marketplace add "$HOME/Documents/steven-stack"
 claude plugin install steven-stack@steven-local
 ```
 
-Reload plugins (`/reload-plugins`) or start a new session, then confirm
-`steven-stack` appears with `claude plugin list`. Skills are available as
-slash commands scoped to the plugin, e.g. `/steven-stack:staff`.
+Run `/reload-plugins` or start a new session, then confirm that
+`steven-stack` appears in `claude plugin list`. Each skill is a slash command
+scoped to the plugin, for example `/steven-stack:staff`.
 
-The marketplace is also named `steven-local` here; its `./` source path
-resolves to this repository root, and the plugin manifest lives at
-`.claude-plugin/plugin.json` rather than `.codex-plugin/plugin.json`.
+The marketplace is also named `steven-local` here. Its `./` source path
+resolves to this repository root.
 
 #### Update after editing the skills
 
-The local marketplace source points directly at this checkout, so edits are
-generally picked up on the next reload. If a change doesn't show up, remove
-and reinstall:
+Claude Code also loads an installed copy from its plugin cache, one directory
+per version. Update the marketplace and reinstall the plugin to refresh it:
 
 ```sh
-claude plugin remove steven-stack@steven-local
+claude plugin marketplace update steven-local
+claude plugin uninstall steven-stack@steven-local
 claude plugin install steven-stack@steven-local
 ```
 
@@ -116,15 +115,16 @@ After you refresh `steven-stack@steven-local`, check its installed version with
 
 ## Start here
 
-In Claude Code, invoke `/steven-stack:staff` for the plugin or `/staff` for a standalone installation. In Codex, use the staff selector shown by the skill picker. Staff
+In Claude Code, invoke `/steven-stack:staff` for the plugin or `/staff` for a
+standalone installation. In Codex, select Staff in the skill picker. Staff
 matches the task to a playbook, loads the principles that apply, and delegates
 work to subagents. You rarely call the other skills yourself.
 
 ## How it fits together
 
 Staff is the entry point. Its playbooks call workflow skills and cleanup
-passes. Workflows delegate through the routing contract using an Orca worker or a native
-subagent.
+passes. Workflows delegate to an Orca worker or a native subagent through the
+routing contract.
 
 ```mermaid
 flowchart TD
@@ -145,10 +145,10 @@ flowchart TD
 ```text
 staff picks playbooks/bug-fix.md and copies its steps into a todo list
   loads principle-fix-root-causes and principle-prove-it-works
-  1. reproduce the bug on the same surface (control-ui or control-cli)
+  1. reproduce the bug in the same interface (control-ui or control-cli)
   2. find the cause: how + why run as parallel subagents
   3. plan the fix (architect if it crosses a function boundary); a routed subagent implements it
-  4. verify on the same surface as the repro
+  4. verify in the same interface as the repro
   5. commit the failing repro before the fix (tdd)
   6. deliver: ss-simplify-code, deslop, no-comments, final verification, PR writing
 ```
@@ -156,8 +156,9 @@ staff picks playbooks/bug-fix.md and copies its steps into a todo list
 ### Who can invoke a skill
 
 Most skills set `disable-model-invocation: true`. They run only when you type
-the slash command or another skill names them. This keeps principles out of
-the context window until a task needs them.
+the slash command or another skill names them. The model does not see these
+skills, so the principles stay out of the context window until a task needs
+them.
 
 | Invoked by                             | Skills                                                                                                                                                                                         |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -207,11 +208,11 @@ Staff playbooks call these skills. You can also invoke them directly.
   synthesizes the findings into a lead verdict.
 - [`ss-code-review`](skills/ss-code-review/) reviews bugs, regressions, tests, and
   project standards with risk-selected reviewers and validated findings. It reports
-  by default; `apply:local` explicitly authorizes local fixes. It remains standalone
-  and is not called by Staff playbooks.
+  by default. `apply:local` authorizes local fixes. Staff playbooks do not call
+  it.
 - [`ss-simplify-code`](skills/ss-simplify-code/) runs before every Staff delivery,
   including local handoffs without a PR. It reviews reuse and redundant runtime
-  work while preserving the settled design and behavior.
+  work. It keeps the settled design and behavior.
 - [`show-me-your-work`](skills/show-me-your-work/) records a reviewable TSV decision
   trail for long-running or unattended work.
 - [`tdd`](skills/tdd/) runs a failing-test-first bug-fix workflow when a focused
@@ -238,50 +239,62 @@ In the plugin picker, use `steven-stack:ss-code-review` and
 above and open a new chat to load these additions. You can then remove Compound
 Engineering if you do not use its other skills.
 
-Code review requires Python 3 for its bundled helpers. PR reviews use `gh`;
-cross-model review optionally uses an installed peer CLI and falls back to the
-local adversarial reviewer when no eligible peer is available. Simplification
-hands final checks to the delivery owner after all cleanup; direct invocations
-run applicable checks themselves. Both use native subagents when available,
-with an inline fallback that reports lost independent coverage.
+Code review requires Python 3 for its bundled helpers. PR reviews use `gh`.
+Cross-model review uses an installed peer CLI when one is eligible. Otherwise
+it uses the local adversarial reviewer. Simplification hands final checks to
+the delivery owner after all cleanup. A direct invocation runs the applicable
+checks itself. Both skills use native subagents when available. Without them,
+they run inline and report the lost independent coverage.
 
-Every delivery invokes the simplification addon, regardless of code-change size.
-Non-code scopes complete as a no-op. Its two reviewers look for existing
-implementation reuse and provably redundant runtime work. Style and comments,
-architecture/type redesign, test audits, and profiling/tuning stay with their
-existing skills. The addon and the final verification are not repeated when
-their relevant source and constraints are unchanged. Code review remains
-standalone; this integration does not add it to delivery workflows.
+Every delivery invokes the simplification addon, whatever the size of the
+code change. A scope without code finishes with no changes. Its two reviewers
+look for existing implementations to reuse and for runtime work that is
+provably redundant. Style, comments, architecture and type redesign, test
+audits, and profiling stay with their own skills. Staff does not rerun the
+addon or the final verification when their source and constraints are
+unchanged.
 
-Use `$staff Build the plan` to implement a confirmed plan and run task-complete. Use `$staff Verify the task <KEY>` or `$staff Verify the story <KEY>` to verify and publish on that issue. Both workflows use
-[AC self-verification](skills/staff/references/ac-self-verification.md).
-The `models.ac_verification` setting in Staff config picks the self-verification
-model, including report preparation and upload.
-A separate verifier uses **verify-this** for AC claims and the applicable
-control skill to exercise the actual application. When a backend API is unreachable
-or outdated, **control-ui** uses scoped response interception on the real app;
-reports distinguish intercepted frontend coverage from pending live integration.
-**show-me** presents the results as a self-contained HTML report with embedded
-evidence. Every AC presents actual app screenshots mapped to its scenarios;
-missing or mismatched captures are marked `證據未完成` separately from the
-behavioral verdict. Text, API responses and diagrams supplement those captures.
-Only bug fixes need Before and After screenshots. Each round publishes one
-complete report for the current revision, covering every AC including
-requirements the owner added in the conversation. Each round asks the owner at
-most one question: 「這輪需要執行驗證嗎？」
-Staff uploads it with its bundled `upload-deletable-files.sh`, then **using-jira**
-creates or updates the dedicated verification comment on the target issue. The
-comment lists only the PASS/FAIL/BLOCK counts, report link, preview link, PR
-with branch and short commit hash, and update time. Staff then reads it back. Verification leaves the issue
-description unchanged. Report URLs require bucket access and are temporary,
-with a documented lifecycle of about 30 days.
-This is the engineer's record, not QA acceptance.
+### AC self-verification
 
-The uploader requires Google Cloud CLI, a configured account and bucket permissions.
-Run `skills/staff/scripts/upload-deletable-files.sh --help` and `--status` before publishing. Missing tools
-or failed authentication leave publication pending with setup steps; local-only
-work keeps its report without uploading. Separately requested Jira attachments
+Use `$staff Build the plan` to implement a confirmed plan and run
+task-complete. Use `$staff Verify the task <KEY>` or `$staff Verify the story
+<KEY>` to verify and publish on that issue. Both workflows follow
+[AC self-verification](skills/staff/references/ac-self-verification.md). The
+`models.ac_verification` setting in Staff config picks the model for
+verification, report preparation, and upload.
+
+A separate verifier checks AC claims with `verify-this` and runs the real
+application with the matching control skill. When a backend API is
+unreachable or outdated, `control-ui` intercepts the affected responses in the
+real app. The report separates intercepted frontend coverage from live
+integration that is still pending.
+
+`show-me` builds one self-contained HTML report with embedded evidence. Each AC
+has real app screenshots mapped to its scenarios. A missing or mismatched
+screenshot gets the mark `證據未完成`, separate from the behavior verdict.
+Text, API responses, and diagrams add to the screenshots. Only bug fixes need
+Before and After screenshots. Each round publishes one complete report for the
+current revision. The report covers every AC, including requirements the owner
+added in the conversation. Each round asks the owner at most one question:
+「這輪需要執行驗證嗎？」
+
+Staff uploads the report with its bundled `upload-deletable-files.sh`. Then
+`using-jira` creates or updates the verification comment on the target issue.
+The comment lists only these items: the PASS, FAIL, and BLOCK counts, the
+report link, the preview link, the PR with its branch and short commit hash,
+and the update time. Staff then reads the comment back. Verification does not
+change the issue description. A report URL needs bucket access and expires
+after about 30 days. The report is the engineer's record. It is not QA
+acceptance.
+
+The uploader needs the Google Cloud CLI, a configured account, and bucket
+permissions. Run `skills/staff/scripts/upload-deletable-files.sh --help` and
+`--status` before you publish. If a tool is missing or authentication fails,
+publication stays pending and the reply lists the setup steps. Local-only work
+keeps its report and does not upload it. Separately requested Jira attachments
 still use [REST API uploads](skills/using-jira/references/jira-attachments.md).
+
+### Repository settings
 
 Optional repository settings live in `.steven-stack/config.yaml` and
 `.steven-stack/config.local.yaml`; neither file is required. `docs_root` defaults
@@ -378,28 +391,29 @@ sections in [`staff/SKILL.md`](skills/staff/SKILL.md).
 - [`unslop`](skills/unslop/) removes common AI writing patterns while preserving the
   meaning and tone.
 
-### Verification harnesses
+### Verification tools
 
-Staff calls a control skill to reproduce a bug or check a change on the
-surface that users see. You can also invoke these skills directly.
+Staff calls a control skill to reproduce a bug or check a change in the
+interface that users see. You can also invoke these skills directly.
 
-- [`control-cli`](skills/control-cli/) builds or reuses a local tmux or PTY harness to
-  drive, inspect, and profile an interactive CLI or TUI.
-- [`control-ui`](skills/control-ui/) builds or reuses a local browser or CDP harness to
-  drive, screenshot, and profile a web, IDE, or Electron UI.
+- [`control-cli`](skills/control-cli/) builds or reuses a local tmux or PTY
+  session to drive, inspect, and profile an interactive CLI or TUI.
+- [`control-ui`](skills/control-ui/) builds or reuses a local browser or CDP
+  session to drive, screenshot, and profile a web, IDE, or Electron UI.
 - [`verify-this`](skills/verify-this/) checks an acceptance claim or measures a before/after
   comparison, then returns `VERIFIED`, `NOT VERIFIED`, or `INCONCLUSIVE`.
 
 ### Standalone tools
 
 - [`bro`](skills/bro/) restates the last message in simpler language without jargon.
-- [`wassup`](skills/wassup/) summarizes your active-sprint Jira Stories and Tasks,
-  including the latest comment exchanges, as a status and next-step table.
+- [`wassup`](skills/wassup/) summarizes your active-sprint Jira Stories and
+  Tasks, and the grooming-sprint Stories that involve you, as a status and
+  next-step table. It reads the latest comment exchanges.
 - [`using-jira`](skills/using-jira/) handles Jira reads, drafts, writes,
   attachments, and readback. Engineering tasks keep numbered functional AC in
-  their descriptions. AC self-verification
-  publication follows Staff's Task comment rules, including standalone requests
-  and retries. Formats live in its `references/` directory.
+  their descriptions. Publication of AC self-verification follows Staff's Task
+  comment rules, including standalone requests and retries. The formats are in
+  its `references/` directory.
 - [`post-pending-review-comments`](skills/post-pending-review-comments/) writes
   validated findings to an unsubmitted GitHub review and verifies the result.
 - [`pr-author-context-comments`](skills/pr-author-context-comments/) explains
